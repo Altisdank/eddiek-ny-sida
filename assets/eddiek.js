@@ -31,9 +31,20 @@
     });
   });
 
-  /* Sneak peek: tryck för att visa (mobil) */
-  root.querySelectorAll('.ek-peek').forEach(function (b) {
-    b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); });
+  /* Videoklipp: ljud på/av (och ingen autoplay för minskad rörelse) */
+  root.querySelectorAll('.ek-clip').forEach(function (c) {
+    var v = c.querySelector('video'), b = c.querySelector('.ek-clip__sound');
+    if (!v || !b) return;
+    v.muted = true; v.setAttribute('playsinline', ''); v.loop = true;
+    if (reduce) { v.removeAttribute('autoplay'); v.pause(); }
+    var label = b.querySelector('span');
+    b.addEventListener('click', function () {
+      var on = v.muted || v.paused;
+      v.muted = !on ? true : false;
+      if (on) { v.currentTime = 0; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      label.textContent = on ? 'Stäng av ljud' : 'Slå på ljud';
+    });
   });
 
   if (reduce) return;

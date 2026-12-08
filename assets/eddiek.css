@@ -161,20 +161,37 @@
 /* Nästa drop – sneak peek */
 .ek-drop{background:var(--night);color:#EDE9E1;position:relative;overflow:hidden}
 .ek-drop .ek-top{border-color:#4A443D}.ek-drop .ek-top span:last-child{color:#9C958B}
-.ek-drop__grid{display:grid;grid-template-columns:1fr minmax(0,.9fr);gap:clamp(32px,6vw,96px);align-items:center}
+.ek-drop__grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
 .ek-drop__text{color:#CFC8BD;max-width:42ch;font-size:1.05rem;line-height:1.6;margin:1.4rem 0 1.8rem}
 .ek-drop__hint{margin-top:1.2rem;font-size:.9rem;color:#9C958B}
-.ek-peek{position:relative;display:block;width:100%;padding:0;border:0;background:#000;cursor:pointer;overflow:hidden;
-  transform:rotate(2deg);box-shadow:24px 26px 0 rgba(0,0,0,.4);aspect-ratio:900/1206}
-.ek-peek img{width:100%;height:100%;object-fit:cover;filter:blur(18px) saturate(.9);transform:scale(1.1);transition:filter .9s var(--ease),transform 1.2s var(--ease)}
-.ek-peek__tape{position:absolute;left:-10%;right:-10%;top:44%;z-index:2;background:#E3171E;color:#fff;font-weight:900;text-transform:uppercase;
-  font-size:clamp(1.3rem,2.6vw,2.1rem);font-variation-settings:"wdth" 75;padding:.55em 0;white-space:nowrap;overflow:hidden;
-  transform:rotate(-8deg);transition:transform .8s var(--ease),opacity .6s;box-shadow:0 10px 0 rgba(0,0,0,.25)}
-.ek-peek__tape span{display:inline-block;animation:ek-tape 14s linear infinite}
-@keyframes ek-tape{to{transform:translateX(-50%)}}
-.ek-peek:hover img,.ek-peek:focus-visible img,.ek-peek[aria-pressed=true] img{filter:blur(0);transform:scale(1)}
-.ek-peek:hover .ek-peek__tape,.ek-peek:focus-visible .ek-peek__tape,.ek-peek[aria-pressed=true] .ek-peek__tape{transform:rotate(-8deg) translateY(330%);opacity:0}
-@media (max-width:760px){.ek-drop__grid{grid-template-columns:1fr}.ek-peek{transform:rotate(1.5deg);max-width:440px;margin:0 auto}}
+.ek-drop__stage{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:center}
+
+/* 1. Videoklippet, som en mobil */
+.ek-clip{position:relative;width:100%;border:7px solid #0E0C0A;border-radius:28px;overflow:hidden;background:#000;aspect-ratio:9/16;
+  transform:rotate(-3deg);box-shadow:16px 20px 0 rgba(0,0,0,.45)}
+.ek-clip video,.ek-clip img{width:100%;height:100%;object-fit:cover;display:block}
+.ek-clip__sound{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:.45rem;
+  border:0;border-radius:99px;background:var(--gold);color:var(--ink);font:800 .85rem Archivo,sans-serif;padding:.6rem .95rem;cursor:pointer;white-space:nowrap;
+  box-shadow:0 4px 0 rgba(0,0,0,.35);transition:transform .25s var(--ease)}
+.ek-clip__sound:hover{transform:translateX(-50%) scale(1.05)}
+.ek-clip__sound svg{width:16px;height:16px}
+
+/* 2. Affischen bakom avspärrning i kryss */
+.ek-peek{position:relative;width:100%;overflow:hidden;background:#000;aspect-ratio:900/1206;transform:rotate(2.5deg);box-shadow:20px 24px 0 rgba(0,0,0,.4)}
+.ek-peek img{width:100%;height:100%;object-fit:cover;filter:blur(34px) brightness(.6) saturate(.8);transform:scale(1.25)}
+.ek-tape{position:absolute;left:50%;top:50%;width:190%;z-index:2;display:flex;justify-content:center;gap:.5em;
+  color:#111;font-weight:900;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;
+  font-size:clamp(1.05rem,2vw,1.7rem);font-variation-settings:"wdth" 85;padding:.5em 0;
+  background:#F7C600;border-block:8px solid transparent;border-image:repeating-linear-gradient(45deg,#111 0 12px,#F7C600 12px 24px) 8;
+  box-shadow:0 8px 0 rgba(0,0,0,.35)}
+.ek-tape--a{transform:translate(-50%,-50%) rotate(-48deg)}
+.ek-tape--b{transform:translate(-50%,-50%) rotate(48deg)}
+.ek-tape i{font-style:normal;opacity:.55;width:3.4em;text-align:center}
+@media (max-width:760px){
+  .ek-drop__grid{grid-template-columns:1fr}
+  .ek-drop__stage{grid-template-columns:1fr;max-width:340px;margin:0 auto;gap:40px}
+  .ek-clip{max-width:260px;justify-self:center}
+}
 
 /* Tillgänglighet / mobil */
 @media (max-width:1000px){
@@ -196,7 +213,7 @@
 @media (prefers-reduced-motion:reduce){
   .ek *,.ek *::before,.ek *::after{animation:none!important;transition:none!important}
   .ek-line>span,.ek-card,.ek-hero__copy,.ek-photo{opacity:1!important;transform:none!important}
-  .ek-peek img{filter:blur(10px)}
+
   .ek-hero__title .l2>span{font-variation-settings:"wdth" 108}
   .ek-cursor{display:none}
 }

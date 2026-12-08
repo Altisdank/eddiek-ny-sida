@@ -85,12 +85,19 @@ body{margin:0;background:#E8E7E2}
           <h2 class="ek-h2" id="drop-h"><span class="ek-line"><span>Jakten på</span></span><span class="ek-line"><span class="w">Kinesen.</span></span></h2>
           <p class="ek-drop__text">Ny kollektion om Eddies jakt på Leo Kinesen, med tryck i rött, svart och vitt. Här är en första titt. Skriv upp dig så får du veta först när den släpps.</p>
           <a class="ek-btn ek-btn--gold" href="#nyhetsbrev">Bevaka släppet <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-          <p class="ek-drop__hint">Håll musen över bilden, eller tryck på den, för att kika.</p>
+          <p class="ek-drop__hint">Slå på ljudet på klippet.</p>
         </div>
-        <button class="ek-peek" type="button" aria-pressed="false" aria-label="Visa sneak peek på Jakten på Kinesen-trycket">
-          <img src="assets/leo-teaser.jpg" alt="Tryck ur Jakten på Kinesen: en tecknad efterlysning av Kinesen med texten Belöning vid tips" loading="lazy" width="900" height="1206">
-          <span class="ek-peek__tape" aria-hidden="true"><span>Kommer snart ✳ Jakten på Kinesen ✳ Kommer snart ✳ Jakten på Kinesen ✳ Kommer snart ✳ Jakten på Kinesen ✳ Kommer snart ✳ Jakten på Kinesen ✳ </span></span>
-        </button>
+        <div class="ek-drop__stage">
+          <div class="ek-clip">
+            <video src="assets/eddie-lyssna.mp4" poster="assets/eddie-lyssna.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Tecknade Eddie skriker: Lyssna! Hör du vad jag säger till dig för jääävulen?!"></video>
+            <button class="ek-clip__sound" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span>Slå på ljud</span></button>
+          </div>
+          <div class="ek-peek">
+            <img src="assets/leo-teaser.jpg" alt="Kraftigt suddig förhandstitt på ett tryck ur Jakten på Kinesen, bakom avspärrningstejp" loading="lazy" width="900" height="1206">
+            <span class="ek-tape ek-tape--a" aria-hidden="true"><span>Avspärrat</span><i>✳</i><span>Avspärrat</span><i>✳</i><span>Avspärrat</span><i>✳</i><span>Avspärrat</span></span>
+            <span class="ek-tape ek-tape--b" aria-hidden="true"><span>Kommer snart</span><i>✳</i><span>Kommer snart</span><i>✳</i><span>Kommer snart</span><i>✳</i><span>Kommer snart</span></span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
