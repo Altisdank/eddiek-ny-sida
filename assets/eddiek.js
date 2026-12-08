@@ -31,6 +31,11 @@
     });
   });
 
+  /* Sneak peek: tryck för att visa (mobil) */
+  root.querySelectorAll('.ek-peek').forEach(function (b) {
+    b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); });
+  });
+
   if (reduce) return;
 
   /* Löpremsa som reagerar på scroll */

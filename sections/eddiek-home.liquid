@@ -54,6 +54,26 @@
     </div></div>
   {%- endif -%}
 
+  {%- if section.settings.show_drop -%}
+  <section class="ek-sec ek-drop" id="ek-drop" aria-labelledby="ek-drop-{{ section.id }}">
+    <div class="ek-wrap">
+      <div class="ek-top"><span>{{ section.settings.drop_eyebrow }}</span><span>{{ section.settings.drop_side }}</span></div>
+      <div class="ek-drop__grid">
+        <div data-io>
+          <h2 class="ek-h2" id="ek-drop-{{ section.id }}"><span class="ek-line"><span>{{ section.settings.drop_line1 }}</span></span><span class="ek-line"><span class="w">{{ section.settings.drop_line2 }}</span></span></h2>
+          <p class="ek-drop__text">{{ section.settings.drop_text }}</p>
+          {%- if section.settings.drop_cta != blank -%}<a class="ek-btn ek-btn--gold" href="{{ section.settings.drop_link | default: '#ek-news' }}">{{ section.settings.drop_cta }} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>{%- endif -%}
+          <p class="ek-drop__hint">Håll musen över bilden, eller tryck på den, för att kika.</p>
+        </div>
+        <button class="ek-peek" type="button" aria-pressed="false" aria-label="Visa sneak peek">
+          {%- if section.settings.drop_image != blank -%}{{ section.settings.drop_image | image_url: width: 1000 | image_tag: widths: '500, 800, 1000', sizes: '(min-width:760px) 45vw, 100vw', loading: 'lazy', alt: section.settings.drop_image.alt | default: section.settings.drop_line2 }}{%- endif -%}
+          <span class="ek-peek__tape" aria-hidden="true"><span>{%- for n in (1..4) -%}{{ section.settings.drop_tape }} ✳ {% endfor -%}</span></span>
+        </button>
+      </div>
+    </div>
+  </section>
+  {%- endif -%}
+
   <section class="ek-sec" id="ek-collection" aria-labelledby="ek-col-{{ section.id }}">
     <div class="ek-wrap">
       <div class="ek-top"><span>{{ section.settings.col_eyebrow }}</span><span>{{ section.settings.col_side }}</span></div>
@@ -167,7 +187,19 @@
     {"type":"text","id":"hero_eyebrow","label":"Etikett på bilden","default":"Official Fläsksvål Collection"},
     {"type":"image_picker","id":"logo_image","label":"Logga (EDK-loggan, visas lutad på bilden)"},
     {"type":"text","id":"stamp_text","label":"Snurrande stämpel","default":"Officiell merch ✳ Eddie K"},
-    {"type":"text","id":"marquee","label":"Löpande remsa (separera med |)","default":"Här ta en fläsksvål | Lyssna! | Limited canvas, 25 ex | Official Fläsksvål Collection"},
+    {"type":"text","id":"marquee","label":"Löpande remsa (separera med |)","default":"Här ta en fläsksvål | Jakten på Kinesen: snart | Lyssna! | Limited canvas, 25 ex | Official Fläsksvål Collection"},
+
+    {"type":"header","content":"Nästa drop (sneak peek)"},
+    {"type":"checkbox","id":"show_drop","label":"Visa sektionen","default":true},
+    {"type":"image_picker","id":"drop_image","label":"Sneak peek-bild (visas suddig tills man kikar)"},
+    {"type":"text","id":"drop_eyebrow","label":"Linjetext vänster","default":"Nästa drop"},
+    {"type":"text","id":"drop_side","label":"Linjetext höger","default":"Släpps snart"},
+    {"type":"text","id":"drop_line1","label":"Rubrik, rad 1","default":"Jakten på"},
+    {"type":"text","id":"drop_line2","label":"Rubrik, rad 2","default":"Kinesen."},
+    {"type":"textarea","id":"drop_text","label":"Text","default":"Ny kollektion om Eddies jakt på Leo Kinesen, med tryck i rött, svart och vitt. Här är en första titt. Skriv upp dig så får du veta först när den släpps."},
+    {"type":"text","id":"drop_cta","label":"Knapptext","default":"Bevaka släppet"},
+    {"type":"url","id":"drop_link","label":"Knapplänk (tom = nyhetsbrevet)"},
+    {"type":"text","id":"drop_tape","label":"Text på tejpen","default":"Kommer snart ✳ Jakten på Kinesen"},
 
     {"type":"header","content":"Produkter"},
     {"type":"text","id":"col_eyebrow","label":"Linjetext vänster","default":"Kollektionen"},
