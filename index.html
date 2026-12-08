@@ -8,63 +8,107 @@
 <meta property="og:title" content="Eddie K Merch – Officiell Fläsksvål Collection">
 <meta property="og:description" content="Hoodie, t-shirt, keps, mugg och limiterad canvas. Officiell Eddie K-merch.">
 <meta property="og:image" content="https://cdn.shopify.com/s/files/1/1074/2562/8494/files/file_0000000088ec81f4af5e004a1db80269.png?v=1788346795&width=1200">
+<meta name="theme-color" content="#F2B705">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/eddiek.css">
-<style>body{margin:0;background:#0b0b0c}
-.proto-top{position:sticky;top:0;z-index:20;background:#0b0b0c;border-bottom:1px solid #2a2a2e;display:flex;align-items:center;justify-content:space-between;padding:.6rem clamp(16px,4vw,48px);font-family:Inter,sans-serif;color:#fff}
-.proto-top img{height:40px;width:auto}.proto-top nav{display:flex;gap:clamp(.6rem,2.5vw,1.25rem);font-size:clamp(.72rem,2.6vw,.85rem);font-weight:600}
-.proto-top a{color:#fff;text-decoration:none}
-@media (max-width:480px){.proto-top nav a:nth-child(n+2){display:none}}
-.proto-ann{background:#e5262d;color:#fff;text-align:center;font:700 .75rem Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:.5rem}
-.proto-foot{border-top:1px solid #2a2a2e;padding:2rem clamp(16px,4vw,48px);display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;color:#a6a6ab;font:.85rem Inter,sans-serif}</style>
+<style>
+body{margin:0;background:#E8E7E2}
+.proto-ann{background:#1A1714;color:#E8E7E2;text-align:center;font:600 .82rem Archivo,sans-serif;padding:.55rem 1rem}
+.proto-ann b{color:#F2B705}
+.proto-top{position:sticky;top:0;z-index:50;background:rgba(232,231,226,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1.5px solid #1A1714;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem clamp(18px,4vw,52px);font-family:Archivo,sans-serif;color:#1A1714}
+.proto-top img{height:46px;width:auto;border-radius:6px;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.proto-top a:hover img{transform:rotate(-4deg) scale(1.05)}
+.proto-top nav{display:flex;gap:clamp(1rem,3vw,2.4rem);font-weight:700;font-size:.95rem}
+.proto-top nav a,.proto-cart{color:#1A1714;text-decoration:none}
+.proto-top nav a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .35s}
+.proto-top nav a:hover{background-size:100% 1.5px}
+.proto-cart{font-weight:800;background:#1A1714;color:#E8E7E2!important;padding:.7rem 1rem}
+@media (max-width:700px){.proto-top nav{display:none}.proto-top img{height:38px}}
+.proto-foot{background:#1A1714;color:#B9B2A7;padding:2rem clamp(18px,4vw,52px);display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;font:.9rem Archivo,sans-serif}
+.proto-foot a{color:#E8E7E2;text-decoration:none;margin-left:1.2rem}
+</style>
 </head>
 <body>
-<div class="proto-ann">Officiell Eddie K-merch · Tryckt på beställning</div>
+<div class="proto-ann">Nytt: <b>Limited-canvasen</b>, bara 25 numrerade exemplar</div>
 <header class="proto-top">
-  <a href="#"><img src="https://cdn.shopify.com/s/files/1/1074/2562/8494/files/EddieK_standard_logo.png?v=1788340252&height=110" alt="Eddie K"></a>
-  <nav aria-label="Huvudmeny"><a href="#kollektion">Kollektion</a><a href="#limited">Limited</a><a href="#nyhetsbrev">Nyhetsbrev</a></nav>
+  <a href="#" aria-label="Eddie K, startsidan"><img src="https://cdn.shopify.com/s/files/1/1074/2562/8494/files/EddieK_standard_logo.png?v=1788340252&height=110" alt="Eddie K"></a>
+  <nav aria-label="Huvudmeny"><a href="#kollektion">Kollektionen</a><a href="#limited">Limited</a><a href="#nyhetsbrev">Nyhetsbrev</a></nav>
+  <a class="proto-cart" href="#">Varukorg (0)</a>
 </header>
 
 <div class="ek">
-  <section class="ek-hero" aria-labelledby="hero-h">
-    <img class="ek-hero__img" src="https://cdn.shopify.com/s/files/1/1074/2562/8494/files/file_0000000088ec81f4af5e004a1db80269.png?v=1788346795&width=1600" alt="Eddie K i svart och rött" fetchpriority="high">
-    <div class="ek-wrap"><div class="ek-hero__body">
-      <p class="ek-eyebrow">Official Fläsksvål Collection</p>
-      <h1 id="hero-h">Här ta en <em>fläsksvål</em></h1>
-      <p>Hoodies, tröjor, kepsar och mer – direkt från Eddie K. Gjort för dig som fattat grejen.</p>
-      <div class="ek-hero__cta"><a class="ek-btn" href="#kollektion">Shoppa kollektionen</a><a class="ek-btn ek-btn--ghost" href="#limited">Limited Edition</a></div>
-    </div></div>
+  <div class="ek-grain" aria-hidden="true"></div>
+
+  <section class="ek-hero" aria-labelledby="hero-h" data-io>
+    <div class="ek-wrap">
+      <h1 class="ek-hero__title" id="hero-h">
+        <span class="ek-line l1"><span>Här ta en</span></span>
+        <span class="ek-line l2"><span>fläsksvål.</span></span>
+      </h1>
+      <div class="ek-hero__grid">
+        <div class="ek-hero__copy">
+          <p>Hoodies, t-shirts, kepsar och muggar direkt från Eddie K. Allt trycks när du beställer och skickas hem till dig.</p>
+          <div class="ek-hero__cta">
+            <a class="ek-btn" href="#kollektion">Shoppa kollektionen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            <a class="ek-btn ek-btn--line" href="#limited">Se canvasen</a>
+          </div>
+          <div class="ek-hero__note"><span><b>4</b> produkter</span><span><b>25</b> canvas-exemplar</span><span><b>Klarna</b> och kort</span></div>
+        </div>
+        <div class="ek-stage">
+          <div class="ek-photo">
+            <span class="ek-photo__tag"><i></i>Official Fläsksvål Collection</span>
+            <img src="https://cdn.shopify.com/s/files/1/1074/2562/8494/files/file_0000000088ec81f4af5e004a1db80269.png?v=1788346795&width=1600" alt="Eddie K bredvid hoodie, t-shirts och keps ur kollektionen" fetchpriority="high">
+          </div>
+          <div class="ek-logo-tile"><img src="https://cdn.shopify.com/s/files/1/1074/2562/8494/files/EddieK_standard_logo.png?v=1788340252&height=220" alt="" width="744" height="220"></div>
+          <div class="ek-stamp" aria-hidden="true">
+            <svg viewBox="0 0 128 128"><defs><path id="ek-c" d="M64 64m-49 0a49 49 0 1 1 98 0a49 49 0 1 1-98 0"/></defs>
+              <text><textPath href="#ek-c" textLength="300" lengthAdjust="spacing">OFFICIELL MERCH ✳ EDDIE K ✳ </textPath></text></svg>
+            <strong>✳</strong>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <div class="ek-marq" aria-hidden="true"><div class="ek-marq__track">
-    <span>Official Fläsksvål Collection</span><span>★</span><span>Eddie K Merch</span><span>★</span><span>Limited Edition – 25 ex</span><span>★</span><span>Här ta en fläsksvål</span><span>★</span>
-    <span>Official Fläsksvål Collection</span><span>★</span><span>Eddie K Merch</span><span>★</span><span>Limited Edition – 25 ex</span><span>★</span><span>Här ta en fläsksvål</span><span>★</span>
+  <div class="ek-ticker" aria-hidden="true"><div class="ek-ticker__track">
+    <span>Här ta en fläsksvål</span><span>✳</span><span>Lyssna!</span><span>✳</span><span>Limited canvas, 25 ex</span><span>✳</span><span>Official Fläsksvål Collection</span><span>✳</span>
+    <span>Här ta en fläsksvål</span><span>✳</span><span>Lyssna!</span><span>✳</span><span>Limited canvas, 25 ex</span><span>✳</span><span>Official Fläsksvål Collection</span><span>✳</span>
   </div></div>
 
   <section class="ek-sec" id="kollektion" aria-labelledby="kol-h">
     <div class="ek-wrap">
-      <div class="ek-sec__head"><div><p class="ek-eyebrow">Kollektionen</p><h2 class="ek-h2" id="kol-h">Välj din favorit</h2></div><a class="ek-link" href="#">Se alla produkter</a></div>
-      <ul class="ek-grid">
+      <div class="ek-top"><span>Kollektionen</span><span>Tryckt på beställning</span></div>
+      <div class="ek-head" data-io>
+        <h2 class="ek-h2" id="kol-h"><span class="ek-line"><span>Välj din</span></span><span class="ek-line"><span class="w">favorit</span></span></h2>
+        <a class="ek-link" href="#">Se alla produkter</a>
+      </div>
+      <ul class="ek-grid" data-io>
         <li class="ek-card"><div class="ek-card__media"><img src="https://cdn.shopify.com/s/files/1/1074/2562/8494/files/unisex-heavy-blend-hoodie-black-front-6a9d66bb4cc90.jpg?v=1788700381&width=600" alt="Eddie K hoodie, svart" loading="lazy" width="600" height="750"></div>
-          <div class="ek-card__body"><span class="ek-card__type">Hoodie</span><h3 class="ek-card__title"><a href="#">Hoodie – Här ta en fläsksvål</a></h3><span class="ek-card__price">799 kr</span></div></li>
+          <div class="ek-card__body"><div><span class="ek-card__type">Hoodie</span><h3 class="ek-card__title"><a href="#">Här ta en fläsksvål</a></h3></div><span class="ek-card__price">799 kr</span></div></li>
         <li class="ek-card"><div class="ek-card__media"><img src="https://cdn.shopify.com/s/files/1/1074/2562/8494/files/unisex-staple-t-shirt-black-heather-front-and-back-6a97528734cac.jpg?v=1788301987&width=600" alt="Eddie K t-shirt, svart, fram och bak" loading="lazy" width="600" height="750"></div>
-          <div class="ek-card__body"><span class="ek-card__type">T-shirt</span><h3 class="ek-card__title"><a href="#">T-shirt – Här ta en fläsksvål</a></h3><span class="ek-card__price">399 kr</span></div></li>
+          <div class="ek-card__body"><div><span class="ek-card__type">T-shirt</span><h3 class="ek-card__title"><a href="#">Här ta en fläsksvål</a></h3></div><span class="ek-card__price">399 kr</span></div></li>
         <li class="ek-card"><div class="ek-card__media"><img src="https://cdn.shopify.com/s/files/1/1074/2562/8494/files/retro-trucker-hat-white-front-6aa531c9bcdf6.jpg?v=1789211101&width=600" alt="Eddie K truckerkeps, vit" loading="lazy" width="600" height="750"><img src="https://cdn.shopify.com/s/files/1/1074/2562/8494/files/retro-trucker-hat-white-left-6aa531c9bf5b8.jpg?v=1789211101&width=600" alt="" loading="lazy" width="600" height="750"></div>
-          <div class="ek-card__body"><span class="ek-card__type">Keps</span><h3 class="ek-card__title"><a href="#">Truckerkeps – Här ta en fläsksvål</a></h3><span class="ek-card__price">399 kr</span></div></li>
+          <div class="ek-card__body"><div><span class="ek-card__type">Truckerkeps</span><h3 class="ek-card__title"><a href="#">Här ta en fläsksvål</a></h3></div><span class="ek-card__price">399 kr</span></div></li>
         <li class="ek-card"><div class="ek-card__media"><img src="https://cdn.shopify.com/s/files/1/1074/2562/8494/files/latte-mug-white-12-oz-left-6aa6c875348a3.jpg?v=1789315209&width=600" alt="Eddie K mugg, vit" loading="lazy" width="600" height="750"><img src="https://cdn.shopify.com/s/files/1/1074/2562/8494/files/latte-mug-white-12-oz-right-6aa6c87535204.jpg?v=1789315209&width=600" alt="" loading="lazy" width="600" height="750"></div>
-          <div class="ek-card__body"><span class="ek-card__type">Mugg</span><h3 class="ek-card__title"><a href="#">Mugg – Här ta en fläsksvål</a></h3><span class="ek-card__price">299 kr</span></div></li>
+          <div class="ek-card__body"><div><span class="ek-card__type">Mugg</span><h3 class="ek-card__title"><a href="#">Här ta en fläsksvål</a></h3></div><span class="ek-card__price">299 kr</span></div></li>
       </ul>
     </div>
   </section>
 
   <section class="ek-sec ek-lim" id="limited" aria-labelledby="lim-h">
-    <div class="ek-wrap ek-lim__grid">
-      <div class="ek-lim__img"><img src="https://cdn.shopify.com/s/files/1/1074/2562/8494/files/thin-canvas-_in_-16x16-front-6aa72a7d2f1b3.jpg?v=1789340302&width=900" alt="Eddie K Limited Edition canvas" loading="lazy" width="900" height="900"></div>
-      <div><p class="ek-eyebrow">Limited Edition</p><h2 class="ek-h2" id="lim-h">Endast 25 exemplar</h2>
-        <p>En numrerad canvas för väggen. När de 25 är slut kommer den inte tillbaka.</p>
-        <span class="ek-lim__price">599 kr</span>
-        <a class="ek-btn ek-btn--gold" href="#">Köp canvasen</a></div>
+    <div class="ek-wrap">
+      <div class="ek-top"><span>Limited Edition</span><span>Kommer inte tillbaka</span></div>
+      <div class="ek-lim__grid">
+        <div class="ek-lim__art"><div class="ek-lim__frame"><img src="https://cdn.shopify.com/s/files/1/1074/2562/8494/files/thin-canvas-_in_-16x16-front-6aa72a7d2f1b3.jpg?v=1789340302&width=900" alt="Eddie K Limited Edition canvas" loading="lazy" width="900" height="900"></div></div>
+        <div data-io>
+          <h2 class="ek-h2" id="lim-h"><span class="ek-line"><span>En canvas.</span></span><span class="ek-line"><span class="w">Numrerad.</span></span></h2>
+          <div class="ek-lim__count"><span class="ek-roll" data-roll="25">25</span><p>exemplar totalt, numrerade för hand</p></div>
+          <p class="ek-lim__text">16×16 tum för väggen. När de 25 är sålda trycker vi inga fler.</p>
+          <div class="ek-lim__buy"><span class="ek-lim__price">599 kr</span><a class="ek-btn ek-btn--gold" href="#">Köp canvasen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -77,15 +121,21 @@
   </section>
 
   <section class="ek-sec ek-news" id="nyhetsbrev" aria-labelledby="news-h"><div class="ek-wrap ek-news__inner">
-    <div><p class="ek-eyebrow">Nyhetsbrev</p><h2 class="ek-h2" id="news-h">Missa inga nya drops</h2><p>Få besked först när nya produkter och limiterade upplagor släpps.</p></div>
-    <form class="ek-form" onsubmit="event.preventDefault();this.querySelector('.ek-form__msg').textContent='Tack! (demo – kopplas till Shopify i riktiga temat)'">
-      <label for="ek-mail">E-postadress</label>
+    <div data-io>
+      <h2 class="ek-h2" id="news-h"><span class="ek-line"><span>Missa inga</span></span><span class="ek-line"><span class="w">drops.</span></span></h2>
+      <p class="lead">Få ett mejl när nya produkter och limiterade upplagor släpps. Inget annat.</p>
+    </div>
+    <form class="ek-form" onsubmit="event.preventDefault();this.querySelector('.ek-form__msg').textContent='Klart, du står på listan. (Demo, kopplas till Shopify i temat.)'">
+      <label for="ek-mail">Din e-postadress</label>
       <input id="ek-mail" type="email" required autocomplete="email" placeholder="namn@exempel.se">
-      <button class="ek-btn" type="submit">Prenumerera</button>
+      <button class="ek-btn" type="submit">Prenumerera <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
       <p class="ek-form__msg" role="status"></p>
     </form>
   </div></section>
+
+  <div class="ek-big" aria-hidden="true"><div>Fläsksvål</div></div>
 </div>
-<footer class="proto-foot"><span>© 2026 Eddie K Shop</span><span>Villkor och policyer · Instagram · YouTube · TikTok</span></footer>
+<footer class="proto-foot"><span>© 2026 Eddie K Shop</span><span><a href="#">Villkor</a><a href="#">Instagram</a><a href="#">YouTube</a><a href="#">TikTok</a></span></footer>
+<script src="assets/eddiek.js" defer></script>
 </body>
 </html>
