@@ -18,6 +18,7 @@
   </div>
   <div class="ek-wrap ek-ft__base">
     <span>© {{ 'now' | date: '%Y' }} {{ shop.name }}</span>
+    <span class="ek-ft__credit" style="opacity:.6;font-size:.8rem;letter-spacing:.02em">Designed by <a href="https://www.instagram.com/terraformastudios/" target="_blank" rel="noopener" style="opacity:1">Terraforma Studios</a></span>
     {%- if section.settings.show_payment -%}
     <ul class="ek-ft__pay" aria-label="Betalsätt">
       {%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag }}</li>{%- endfor -%}
