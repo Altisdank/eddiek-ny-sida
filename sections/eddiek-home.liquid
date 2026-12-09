@@ -63,7 +63,7 @@
           <h2 class="ek-h2" id="ek-drop-{{ section.id }}"><span class="ek-line"><span>{{ section.settings.drop_line1 }}</span></span><span class="ek-line"><span class="w">{{ section.settings.drop_line2 }}</span></span></h2>
           <p class="ek-drop__text">{{ section.settings.drop_text }}</p>
           {%- if section.settings.drop_cta != blank -%}<a class="ek-btn ek-btn--gold" href="{{ section.settings.drop_link | default: '#ek-news' }}">{{ section.settings.drop_cta }} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>{%- endif -%}
-          <p class="ek-drop__hint">Slå på ljudet på klippet.</p>
+          <p class="ek-drop__hint">Ljudet tonar ut när du scrollar vidare. Knappen på klippet stänger av det.</p>
         </div>
         <div class="ek-drop__stage">
           {%- if section.settings.drop_video != blank -%}
@@ -72,8 +72,14 @@
             <button class="ek-clip__sound" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span>Slå på ljud</span></button>
           </div>
           {%- endif -%}
-          <div class="ek-peek">
-            {%- if section.settings.drop_image != blank -%}{{ section.settings.drop_image | image_url: width: 700 | image_tag: loading: 'lazy', alt: 'Suddig förhandstitt på nästa kollektion' }}{%- endif -%}
+          <div class="ek-peek" role="img" aria-label="Suddiga förhandstittar på nästa kollektion, bakom avspärrningstejp">
+            {%- assign first = true -%}
+            {%- for k in (1..5) -%}
+              {%- if k == 1 -%}{%- assign im = section.settings.drop_image -%}{%- else -%}{%- capture key -%}drop_image_{{ k }}{%- endcapture -%}{%- assign im = section.settings[key] -%}{%- endif -%}
+              {%- if im != blank -%}
+                {%- if first -%}{{ im | image_url: width: 700 | image_tag: loading: 'lazy', alt: '', class: 'on' }}{%- assign first = false -%}{%- else -%}{{ im | image_url: width: 700 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
             <span class="ek-tape ek-tape--a" aria-hidden="true">{%- for n in (1..4) -%}<span>{{ section.settings.drop_tape }}</span>{%- unless forloop.last -%}<i>✳</i>{%- endunless -%}{%- endfor -%}</span>
             <span class="ek-tape ek-tape--b" aria-hidden="true">{%- for n in (1..4) -%}<span>{{ section.settings.drop_tape2 }}</span>{%- unless forloop.last -%}<i>✳</i>{%- endunless -%}{%- endfor -%}</span>
           </div>
@@ -201,7 +207,11 @@
     {"type":"header","content":"Nästa drop (sneak peek)"},
     {"type":"checkbox","id":"show_drop","label":"Visa sektionen","default":true},
     {"type":"video","id":"drop_video","label":"Videoklipp (9:16, visas som en mobil)"},
-    {"type":"image_picker","id":"drop_image","label":"Sneak peek-bild (visas suddig bakom avspärrning)"},
+    {"type":"image_picker","id":"drop_image","label":"Sneak peek-design 1 (visas suddig bakom avspärrning)"},
+    {"type":"image_picker","id":"drop_image_2","label":"Sneak peek-design 2"},
+    {"type":"image_picker","id":"drop_image_3","label":"Sneak peek-design 3"},
+    {"type":"image_picker","id":"drop_image_4","label":"Sneak peek-design 4"},
+    {"type":"image_picker","id":"drop_image_5","label":"Sneak peek-design 5"},
     {"type":"text","id":"drop_eyebrow","label":"Linjetext vänster","default":"Nästa drop"},
     {"type":"text","id":"drop_side","label":"Linjetext höger","default":"Släpps snart"},
     {"type":"text","id":"drop_line1","label":"Rubrik, rad 1","default":"Jakten på"},

@@ -31,20 +31,50 @@
     });
   });
 
-  /* Videoklipp: ljud på/av (och ingen autoplay för minskad rörelse) */
+  /* Videoklipp: ljud direkt (lågt), tonar ut när man scrollar förbi */
   root.querySelectorAll('.ek-clip').forEach(function (c) {
     var v = c.querySelector('video'), b = c.querySelector('.ek-clip__sound');
     if (!v || !b) return;
-    v.muted = true; v.setAttribute('playsinline', ''); v.loop = true;
+    var label = b.querySelector('span'), BASE = 0.3, userMuted = false, live = false;
+    var evs = ['pointerdown', 'keydown', 'touchstart'];
+    v.loop = true; v.setAttribute('playsinline', ''); v.volume = BASE;
+    function setBtn() { var on = !v.muted && !v.paused; b.setAttribute('aria-pressed', on ? 'true' : 'false'); label.textContent = on ? 'Stäng av ljud' : 'Slå på ljud'; }
+    function fade() {
+      if (!live || userMuted) return;
+      var r = c.getBoundingClientRect(), f = Math.max(0, Math.min(1, r.bottom / (r.height * 0.6)));
+      v.volume = BASE * f;
+      v.muted = f < 0.03; /* iPhone kan inte sänka volymen, där tystas ljudet i stället */
+      setBtn();
+    }
+    function start(e) { /* webbläsaren blockerade ljud: starta vid första klick/tryck */
+      evs.forEach(function (t) { window.removeEventListener(t, start, true); });
+      if (userMuted || (e && b.contains(e.target))) return; /* klick på knappen sköts av knappen */
+      live = true; v.muted = false; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); fade();
+    }
     if (reduce) { v.removeAttribute('autoplay'); v.pause(); }
-    var label = b.querySelector('span');
-    b.addEventListener('click', function () {
-      var on = v.muted || v.paused;
-      v.muted = !on ? true : false;
-      if (on) { v.currentTime = 0; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      label.textContent = on ? 'Stäng av ljud' : 'Slå på ljud';
+    else {
+      v.muted = false;
+      var p = v.play();
+      if (p && p.then) p.then(function () { live = true; fade(); }).catch(function () {
+        v.muted = true; v.play().catch(function () {});
+        evs.forEach(function (t) { window.addEventListener(t, start, true); });
+        setBtn();
+      });
+    }
+    window.addEventListener('scroll', fade, { passive: true });
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (!v.muted && !v.paused) { userMuted = true; v.muted = true; }
+      else { userMuted = false; live = true; v.muted = false; fade(); if (v.muted) { v.muted = false; v.volume = BASE; } var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      setBtn();
     });
+    setBtn();
+  });
+
+  /* Sneak peek: designerna byts av bakom tejpen */
+  root.querySelectorAll('.ek-peek').forEach(function (pk) {
+    var im = pk.querySelectorAll('img'); if (im.length < 2 || reduce) return;
+    var i = 0; setInterval(function () { im[i].classList.remove('on'); i = (i + 1) % im.length; im[i].classList.add('on'); }, 2600);
   });
 
   if (reduce) return;
