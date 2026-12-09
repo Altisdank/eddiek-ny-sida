@@ -2,13 +2,19 @@
   "current": {
     "logo_height": 46,
     "ajax_cart": true,
-    "cart_note": false
+    "cart_note": false,
+    "social_instagram": "https://www.instagram.com/eddiek187/",
+    "social_youtube": "https://www.youtube.com/@underworldtravels87",
+    "social_tiktok": "https://www.tiktok.com/@theeddiekexperience"
   },
   "presets": {
     "Default": {
       "logo_height": 46,
       "ajax_cart": true,
-      "cart_note": false
+      "cart_note": false,
+      "social_instagram": "https://www.instagram.com/eddiek187/",
+      "social_youtube": "https://www.youtube.com/@underworldtravels87",
+      "social_tiktok": "https://www.tiktok.com/@theeddiekexperience"
     }
   }
 }
