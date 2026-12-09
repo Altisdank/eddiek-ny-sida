@@ -1,0 +1,15 @@
+<section class="ek-sec ek-404">
+  <div class="ek-wrap" data-io>
+    <div class="ek-top"><span>Fel 404</span><span>Sidan finns inte</span></div>
+    <h1 class="ek-h2 ek-h2--xl"><span class="ek-line"><span>Hör du vad</span></span><span class="ek-line"><span class="w">jag säger?</span></span></h1>
+    <p class="ek-404__text">Den här sidan finns inte, eller så har den flyttats. Kolla adressen eller gå vidare härifrån.</p>
+    <div class="ek-hero__cta">
+      <a class="ek-btn ek-btn--gold" href="{{ routes.all_products_collection_url }}">Shoppa kollektionen {% render 'icon-arrow' %}</a>
+      <a class="ek-btn ek-btn--line" href="{{ routes.root_url }}">Till startsidan</a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{"name": "404", "settings": []}
+{% endschema %}

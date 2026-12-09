@@ -1,0 +1,11 @@
+<section class="ek-sec ek-acct"><div class="ek-wrap ek-acct__wrap">
+  <h1 class="ek-h2" data-io><span class="ek-line"><span>Skapa konto</span></span></h1>
+  {%- form 'create_customer', class: 'ek-fields' -%}
+    {{ form.errors | default_errors }}
+    <label>Förnamn<input type="text" name="customer[first_name]" autocomplete="given-name"></label>
+    <label>Efternamn<input type="text" name="customer[last_name]" autocomplete="family-name"></label>
+    <label>E-post<input type="email" name="customer[email]" autocomplete="email" required></label>
+    <label>Lösenord<input type="password" name="customer[password]" autocomplete="new-password" required></label>
+    <button class="ek-btn ek-btn--gold" type="submit">Skapa konto {% render 'icon-arrow' %}</button>
+  {%- endform -%}
+</div></section>

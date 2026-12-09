@@ -1,0 +1,31 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {},
+      "blocks": {
+        "f1": {
+          "type": "fact",
+          "settings": {
+            "title": "Leverans",
+            "text": "<p>Trycks när du beställer och skickas inom några arbetsdagar.</p>"
+          }
+        },
+        "f2": {
+          "type": "fact",
+          "settings": {
+            "title": "Material och skötsel",
+            "text": "<p>Tvätta ut och in i 30 grader. Ingen torktumling, så håller trycket längre.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

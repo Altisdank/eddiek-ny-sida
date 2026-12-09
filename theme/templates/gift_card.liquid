@@ -1,0 +1,27 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Presentkort – {{ shop.name }}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+  {{ 'eddiek.css' | asset_url | stylesheet_tag }}
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+  {{ content_for_header }}
+</head>
+<body class="ek-body">
+<div class="ek ek-site"><main class="ek-sec ek-gift"><div class="ek-wrap">
+  <div class="ek-top"><span>Presentkort</span><span>{{ shop.name }}</span></div>
+  <h1 class="ek-h2 ek-h2--xl"><span class="ek-line is-in"><span>{{ gift_card.initial_value | money_without_trailing_zeros }}</span></span></h1>
+  {%- if gift_card.balance != gift_card.initial_value -%}<p>Kvar att använda: <strong>{{ gift_card.balance | money_without_trailing_zeros }}</strong></p>{%- endif -%}
+  {%- if gift_card.expired or gift_card.enabled == false -%}<p><strong>Presentkortet är inte längre giltigt.</strong></p>{%- endif -%}
+  <p class="ek-gift__code">{{ gift_card.code | format_code }}</p>
+  {%- if gift_card.expires_on -%}<p>Giltigt till {{ gift_card.expires_on | date: '%Y-%m-%d' }}.</p>{%- endif -%}
+  <div class="ek-hero__cta">
+    <a class="ek-btn ek-btn--gold" href="{{ shop.url }}">Handla nu</a>
+    <button class="ek-btn ek-btn--line" type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText('{{ gift_card.code }}');this.textContent='Koden kopierad'">Kopiera koden</button>
+  </div>
+  {%- if gift_card.pass_url -%}<p><a class="ek-link" href="{{ gift_card.pass_url }}">Lägg till i Apple Wallet</a></p>{%- endif -%}
+</div></main></div>
+</body>
+</html>

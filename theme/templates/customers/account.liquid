@@ -1,0 +1,14 @@
+<section class="ek-sec ek-acct"><div class="ek-wrap ek-acct__wrap">
+  <h1 class="ek-h2" data-io><span class="ek-line"><span>Mitt konto</span></span></h1>
+  <p class="ek-acct__links"><a class="ek-link" href="{{ routes.account_addresses_url }}">Adresser ({{ customer.addresses_count }})</a> <a class="ek-link" href="{{ routes.account_logout_url }}">Logga ut</a></p>
+  <h2 class="ek-acct__h">Beställningar</h2>
+  {%- paginate customer.orders by 20 -%}
+  {%- if customer.orders.size > 0 -%}
+  <table class="ek-table"><thead><tr><th>Order</th><th>Datum</th><th>Status</th><th>Summa</th></tr></thead><tbody>
+  {%- for order in customer.orders -%}
+    <tr><td><a href="{{ order.customer_url }}">{{ order.name }}</a></td><td>{{ order.created_at | date: '%Y-%m-%d' }}</td><td>{{ order.fulfillment_status_label }}</td><td>{{ order.total_price | money_without_trailing_zeros }}</td></tr>
+  {%- endfor -%}
+  </tbody></table>
+  {%- else -%}<p>Du har inga beställningar än.</p>{%- endif -%}
+  {%- endpaginate -%}
+</div></section>

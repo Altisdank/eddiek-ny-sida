@@ -1,0 +1,13 @@
+{
+  "general": {
+    "password_page": {
+      "login_form_heading": "Gå in med lösenord",
+      "login_password_button": "Gå in",
+      "login_form_password_label": "Lösenord"
+    }
+  },
+  "customer": {
+    "login": "Logga in",
+    "account": "Mitt konto"
+  }
+}

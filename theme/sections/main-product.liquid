@@ -1,0 +1,171 @@
+{%- assign current = product.selected_or_first_available_variant -%}
+{%- assign name = product.title | split: ' – ' | last -%}
+{%- assign first_part = product.title | split: ' – ' | first -%}
+<section class="ek-pdp" data-section="{{ section.id }}">
+  <div class="ek-wrap">
+    <nav class="ek-crumbs" aria-label="Brödsmulor">
+      <a href="{{ routes.root_url }}">Start</a>
+      {%- if collection -%}<a href="{{ collection.url }}">{{ collection.title }}</a>{%- else -%}<a href="{{ routes.all_products_collection_url }}">Kollektionen</a>{%- endif -%}
+      <span aria-current="page">{{ name }}</span>
+    </nav>
+
+    <div class="ek-pdp__grid">
+      <div class="ek-gallery" aria-label="Produktbilder">
+        <ul class="ek-gallery__track">
+          {%- for media in product.media -%}
+            <li class="ek-gallery__item" data-media-id="{{ media.id }}">
+              {%- if media.media_type == 'image' -%}
+                {%- if forloop.first -%}{%- assign ld = 'eager' -%}{%- else -%}{%- assign ld = 'lazy' -%}{%- endif -%}
+                {{ media | image_url: width: 1400 | image_tag: widths: '500, 800, 1100, 1400', sizes: '(min-width:1000px) 55vw, 100vw', loading: ld, alt: media.alt | default: product.title }}
+              {%- else -%}
+                {{ media | media_tag: image_size: '1400x' }}
+              {%- endif -%}
+            </li>
+          {%- else -%}
+            <li class="ek-gallery__item ek-gallery__item--empty">{{ 'product-1' | placeholder_svg_tag }}</li>
+          {%- endfor -%}
+        </ul>
+        {%- if product.media.size > 1 -%}
+        <div class="ek-gallery__dots" aria-hidden="true">
+          {%- for media in product.media -%}<i{% if forloop.first %} class="on"{% endif %}></i>{%- endfor -%}
+        </div>
+        {%- endif -%}
+      </div>
+
+      <div class="ek-pinfo">
+        <div class="ek-pinfo__sticky" data-io>
+          <div class="ek-top"><span>{{ product.type | default: 'Merch' }}</span><span>{% if product.available %}Tryckt på beställning{% else %}Slutsåld{% endif %}</span></div>
+          <h1 class="ek-ptitle">
+            {%- if first_part != name -%}<span class="ek-line"><span>{{ first_part }}</span></span>{%- endif -%}
+            <span class="ek-line l2"><span>{{ name }}</span></span>
+          </h1>
+
+          <p class="ek-pprice" data-price>
+            {%- if current.compare_at_price > current.price -%}<s>{{ current.compare_at_price | money_without_trailing_zeros }}</s>{%- endif -%}
+            <span>{{ current.price | money_without_trailing_zeros }}</span>
+          </p>
+          {%- if cart.taxes_included or shop.shipping_policy.body != blank -%}
+          <p class="ek-pnote">{% if cart.taxes_included %}Inklusive moms.{% endif %} Frakt räknas i kassan.</p>
+          {%- endif -%}
+
+          {%- form 'product', product, class: 'ek-pform', novalidate: 'novalidate' -%}
+            <script type="application/json" class="ek-variants">{{ product.variants | json }}</script>
+            <input type="hidden" name="id" value="{{ current.id }}">
+
+            {%- unless product.has_only_default_variant -%}
+              {%- for option in product.options_with_values -%}
+                <fieldset class="ek-opt">
+                  <legend>{{ option.name }}<span data-opt-label>{{ option.selected_value }}</span></legend>
+                  <div class="ek-opt__vals">
+                    {%- for value in option.values -%}
+                      <label class="ek-pill">
+                        <input type="radio" name="opt-{{ forloop.parentloop.index }}" value="{{ value | escape }}"{% if option.selected_value == value %} checked{% endif %}>
+                        <span>{{ value }}</span>
+                      </label>
+                    {%- endfor -%}
+                  </div>
+                </fieldset>
+              {%- endfor -%}
+              <noscript>
+                <label class="ek-opt__fallback">Variant
+                  <select name="id">{%- for v in product.variants -%}<option value="{{ v.id }}"{% if v == current %} selected{% endif %}{% unless v.available %} disabled{% endunless %}>{{ v.title }} – {{ v.price | money_without_trailing_zeros }}</option>{%- endfor -%}</select>
+                </label>
+              </noscript>
+            {%- endunless -%}
+
+            <div class="ek-buy">
+              <div class="ek-qty">
+                <button type="button" data-qty="-1" aria-label="Minska antal">−</button>
+                <input type="number" name="quantity" value="1" min="1" inputmode="numeric" aria-label="Antal">
+                <button type="button" data-qty="1" aria-label="Öka antal">+</button>
+              </div>
+              <button class="ek-btn ek-btn--gold ek-buy__add" type="submit" name="add" data-add{% unless current.available %} disabled{% endunless %}>
+                <span data-add-label>{% if current.available %}Lägg i varukorgen{% else %}Slutsåld{% endif %}</span> {% render 'icon-arrow' %}
+              </button>
+            </div>
+            <p class="ek-pform__msg" role="alert" hidden></p>
+            {%- if section.settings.show_dynamic_checkout -%}<div class="ek-dyn">{{ form | payment_button }}</div>{%- endif -%}
+          {%- endform -%}
+
+          {%- if product.description != blank -%}
+          <div class="ek-pdesc rte">{{ product.description }}</div>
+          {%- endif -%}
+
+          {%- if section.blocks.size > 0 -%}
+          <ul class="ek-pfacts">
+            {%- for block in section.blocks -%}
+              <li {{ block.shopify_attributes }}>
+                <details{% if forloop.first %} open{% endif %}>
+                  <summary>{{ block.settings.title }}</summary>
+                  <div class="rte">{{ block.settings.text }}</div>
+                </details>
+              </li>
+            {%- endfor -%}
+          </ul>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{%- if section.settings.show_more -%}
+{%- assign more_source = collection.products | default: collections.all.products -%}
+<section class="ek-sec ek-more">
+  <div class="ek-wrap">
+    <div class="ek-head" data-io>
+      <h2 class="ek-h2"><span class="ek-line"><span>{{ section.settings.more_line1 }}</span></span><span class="ek-line"><span class="w">{{ section.settings.more_line2 }}</span></span></h2>
+      <a class="ek-link" href="{{ routes.all_products_collection_url }}">Se alla produkter</a>
+    </div>
+    <ul class="ek-grid" data-io>
+      {%- assign shown = 0 -%}
+      {%- for p in more_source -%}
+        {%- if p.id != product.id and shown < 4 -%}
+          {%- render 'product-card', product: p -%}
+          {%- assign shown = shown | plus: 1 -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+{%- endif -%}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "name": {{ product.title | json }},
+  "url": {{ request.origin | append: product.url | json }},
+  {%- if product.featured_image -%}"image": [{{ product.featured_image | image_url: width: 1200 | prepend: 'https:' | json }}],{%- endif -%}
+  "description": {{ product.description | strip_html | json }},
+  "brand": {"@type": "Brand", "name": {{ product.vendor | json }}},
+  "offers": [
+    {%- for v in product.variants -%}
+    {"@type": "Offer", "sku": {{ v.sku | json }}, "availability": "http://schema.org/{% if v.available %}InStock{% else %}OutOfStock{% endif %}", "price": {{ v.price | divided_by: 100.00 | json }}, "priceCurrency": {{ cart.currency.iso_code | json }}, "url": {{ request.origin | append: v.url | json }}}{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+}
+</script>
+
+{% schema %}
+{
+  "name": "Produkt",
+  "settings": [
+    {"type": "checkbox", "id": "show_dynamic_checkout", "label": "Visa snabbköp (Shop Pay, Apple Pay m.m.)", "default": false},
+    {"type": "header", "content": "Mer från kollektionen"},
+    {"type": "checkbox", "id": "show_more", "label": "Visa fler produkter", "default": true},
+    {"type": "text", "id": "more_line1", "label": "Rubrik, rad 1", "default": "Mer"},
+    {"type": "text", "id": "more_line2", "label": "Rubrik, rad 2", "default": "fläsksvål"}
+  ],
+  "blocks": [
+    {
+      "type": "fact",
+      "name": "Utfällbar info",
+      "settings": [
+        {"type": "text", "id": "title", "label": "Rubrik", "default": "Leverans"},
+        {"type": "richtext", "id": "text", "label": "Text", "default": "<p>Trycks när du beställer och skickas inom några arbetsdagar.</p>"}
+      ]
+    }
+  ]
+}
+{% endschema %}

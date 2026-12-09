@@ -1,0 +1,40 @@
+{%- assign menu = linklists[section.settings.menu] -%}
+<footer class="ek-ft">
+  <div class="ek-wrap ek-ft__inner">
+    <div class="ek-ft__brand">
+      <p class="ek-ft__name">{{ shop.name }}</p>
+      {%- if section.settings.text != blank -%}<p class="ek-ft__text">{{ section.settings.text }}</p>{%- endif -%}
+    </div>
+    {%- if menu.links.size > 0 -%}
+    <nav class="ek-ft__nav" aria-label="Sidfot">
+      {%- for link in menu.links -%}<a href="{{ link.url }}">{{ link.title }}</a>{%- endfor -%}
+    </nav>
+    {%- endif -%}
+    <nav class="ek-ft__social" aria-label="Sociala medier">
+      {%- if settings.social_instagram != blank -%}<a href="{{ settings.social_instagram }}" rel="noopener" target="_blank">Instagram</a>{%- endif -%}
+      {%- if settings.social_youtube != blank -%}<a href="{{ settings.social_youtube }}" rel="noopener" target="_blank">YouTube</a>{%- endif -%}
+      {%- if settings.social_tiktok != blank -%}<a href="{{ settings.social_tiktok }}" rel="noopener" target="_blank">TikTok</a>{%- endif -%}
+    </nav>
+  </div>
+  <div class="ek-wrap ek-ft__base">
+    <span>© {{ 'now' | date: '%Y' }} {{ shop.name }}</span>
+    {%- if section.settings.show_payment -%}
+    <ul class="ek-ft__pay" aria-label="Betalsätt">
+      {%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag }}</li>{%- endfor -%}
+    </ul>
+    {%- endif -%}
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Sidfot",
+  "tag": "div",
+  "enabled_on": {"groups": ["footer"]},
+  "settings": [
+    {"type": "textarea", "id": "text", "label": "Kort text", "default": "Officiell merch från Eddie K. Tryckt på beställning och skickad hem till dig."},
+    {"type": "link_list", "id": "menu", "label": "Meny", "default": "footer"},
+    {"type": "checkbox", "id": "show_payment", "label": "Visa betalikoner", "default": true}
+  ]
+}
+{% endschema %}

@@ -1,0 +1,14 @@
+{
+  "current": {
+    "logo_height": 46,
+    "ajax_cart": true,
+    "cart_note": false
+  },
+  "presets": {
+    "Default": {
+      "logo_height": 46,
+      "ajax_cart": true,
+      "cart_note": false
+    }
+  }
+}

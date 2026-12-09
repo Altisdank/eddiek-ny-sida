@@ -1,0 +1,51 @@
+{%- assign menu = linklists[section.settings.menu] -%}
+<header class="ek-hd" style="--logo-h:{{ settings.logo_height }}px">
+  <a class="ek-hd__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name }}, startsidan">
+    {%- if settings.logo != blank -%}
+      {{ settings.logo | image_url: height: 160 | image_tag: alt: shop.name, height: settings.logo_height }}
+    {%- else -%}
+      <img src="https://cdn.shopify.com/s/files/1/1074/2562/8494/files/EddieK_standard_logo.png?v=1788340252&height=160" alt="{{ shop.name }}" width="{{ settings.logo_height | times: 744 | divided_by: 220 }}" height="{{ settings.logo_height }}">
+    {%- endif -%}
+  </a>
+
+  {%- if menu.links.size > 0 -%}
+  <nav class="ek-hd__nav" aria-label="Huvudmeny">
+    {%- for link in menu.links -%}
+      <a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title }}</a>
+    {%- endfor -%}
+  </nav>
+  {%- endif -%}
+
+  <div class="ek-hd__end">
+    <a class="ek-hd__icon" href="{{ routes.search_url }}" aria-label="Sök">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    </a>
+    {%- if shop.customer_accounts_enabled -%}
+    <a class="ek-hd__icon" href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" aria-label="{% if customer %}Mitt konto{% else %}Logga in{% endif %}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+    </a>
+    {%- endif -%}
+    <a class="ek-hd__cart" href="{{ routes.cart_url }}">Varukorg <span class="ek-hd__count" data-cart-count>{{ cart.item_count }}</span></a>
+
+    {%- if menu.links.size > 0 -%}
+    <details class="ek-hd__menu">
+      <summary aria-label="Meny"><span></span><span></span></summary>
+      <nav class="ek-hd__drawer" aria-label="Mobilmeny">
+        {%- for link in menu.links -%}<a href="{{ link.url }}">{{ link.title }}</a>{%- endfor -%}
+      </nav>
+    </details>
+    {%- endif -%}
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Sidhuvud",
+  "tag": "div",
+  "class": "ek-hd-wrap",
+  "enabled_on": {"groups": ["header"]},
+  "settings": [
+    {"type": "link_list", "id": "menu", "label": "Meny", "default": "main-menu"}
+  ]
+}
+{% endschema %}

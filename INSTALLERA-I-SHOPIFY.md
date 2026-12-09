@@ -1,26 +1,38 @@
-# Eddie K – ny startsida: så lägger du in den i Shopify
+# Eddie K-temat: lägg in hela sajten i Shopify
 
-Innehåll:
-- `index.html` – färdig förhandsvisning (öppna i webbläsaren, kräver mappen `assets/` bredvid).
-- `assets/eddiek.css` – all styling.
-- `assets/eddiek.js` – all rörelse (lutning i 3D, löpremsa som reagerar på scroll, rullande siffra, gul markör över produkter, magnetiska knappar). Stängs av automatiskt för den som valt minskad rörelse.
-- `sections/eddiek-home.liquid` – Shopify-sektion. Allt går att ändra i temaredigeraren (bild, texter, knappar, kollektion, limited-produkt, förtroendepunkter, nyhetsbrev).
+`eddiek-tema.zip` är ett komplett Shopify-tema. Hela butiken får designen: startsida, produktsidor, kollektioner, varukorg, sök, 404, kundkonto och lösenordssida. Produkter, varukorg och kassa kommer från Shopify som vanligt.
 
-## Installation (ca 5 min, funkar med Online Store 2.0-teman som Dawn)
+## Installation (ca 5 minuter)
 
-1. Shopify-admin → **Onlinebutik → Teman**.
-2. På ditt aktiva tema: **⋯ → Duplicera** (gör alltid detta först, så rörs inte live-sidan).
-3. På kopian: **⋯ → Redigera kod**.
-4. Mapp **Assets → Lägg till en ny tillgång** → ladda upp `assets/eddiek.css` och `assets/eddiek.js`.
-5. Mapp **Sections → Lägg till en ny sektion** → namnge `eddiek-home` → klistra in hela innehållet i `sections/eddiek-home.liquid` → **Spara**.
-6. **Anpassa** på kopian → välj sidan *Startsida* → **Lägg till sektion → "Eddie K startsida"**.
-   - Dra den överst och dölj/ta bort de gamla sektionerna (hero, produktlista, nyhetsbrev).
-   - Välj hero-bild (din svarta/röda Eddie K-bild), EDK-loggan, kollektion och Limited-produkten (canvasen).
-   - Har du redan v1 installerad: ersätt bara de tre filerna. Rubrikerna är nu uppdelade i två rader (rad 2 sträcks ut), så kolla texterna en gång i redigeraren.
-7. Förhandsvisa på mobil och desktop. När du är nöjd: **Publicera** på kopian.
+1. Ladda ner `eddiek-tema.zip` från repot (klicka på filen → **Download raw file**). Packa inte upp den.
+2. Shopify-admin → **Onlinebutik → Teman**.
+3. Under *Temabibliotek*: **Lägg till tema → Ladda upp zip-fil** → välj `eddiek-tema.zip`.
+4. Temat hamnar i biblioteket, inte live. Klicka **⋯ → Förhandsgranska** och klicka runt: startsida, en produkt, lägg i varukorgen, gå till kassan.
+5. **Anpassa** för att ändra texter, bilder, menyer och produkter (se nedan).
+6. När allt ser rätt ut: **Publicera**. Det gamla temat ligger kvar i biblioteket och kan slås på igen med ett klick.
 
-## Saker du ska se över innan publicering
-- Förtroendepunkterna ("Tryckt på beställning", "Säker betalning", "Enkla villkor") är generella. Ändra så de stämmer med era faktiska villkor, t.ex. leveranstid och retur.
-- Sidans titel och metabeskrivning ställer du in under **Onlinebutik → Inställningar → Titel och metabeskrivning** (förslag finns i `index.html`).
-- Om ditt tema inte är Online Store 2.0 (saknar JSON-mallar) går det inte att lägga till sektionen via redigeraren – säg till så gör jag en variant.
-- Ladda upp en egen delningsbild (1200×630) under *Inställningar → Social delningsbild* för bättre förhandsvisning på Instagram/Discord.
+## Det här ser du direkt efter uppladdning
+
+- Hero-bilden, EDK-loggan, LYSSNA-klippet och de suddiga Jakten på Kinesen-designerna visas automatiskt (de ligger i temat eller i butikens filer).
+- Produktgriden visar butikens produkter. Limited-sektionen hittar automatiskt produkten som heter något med "canvas".
+- Menyn i sidhuvudet är butikens *main-menu* och sidfoten *footer* (ändras under **Onlinebutik → Navigering**).
+
+## Bra att ställa in i Anpassa
+
+- **Temainställningar → Sociala medier**: länkar till Instagram, YouTube och TikTok (visas i sidfoten).
+- **Temainställningar → Logga och ikon**: egen logga och favicon om du vill byta.
+- **Startsidan** består av tre sektioner: *Eddie K – hero*, *Eddie K – nästa drop* och *Eddie K – shop*. Alla texter, bilder, video, kollektion och limited-produkt går att byta där. Dölj *nästa drop* när kollektionen släpps.
+- **Produktsidan**: de utfällbara rutorna (Leverans, Material och skötsel) är block som går att ändra, ta bort eller lägga till.
+
+## Innan du publicerar
+
+- Kolla texterna om leverans, retur och betalning så att de stämmer med era villkor.
+- Titel och metabeskrivning: **Onlinebutik → Inställningar**.
+- Har butiken appar som lägger in egna block (recensioner, Klarna-meddelanden), lägg till dem via **Anpassa → Lägg till block/sektion → Appar**.
+
+## Filer i repot
+
+- `eddiek-tema.zip` – temat, färdigt att ladda upp.
+- `theme/` – samma tema uppackat, för den som vill redigera koden.
+- `index.html` + `assets/` – den fristående förhandsvisningen av startsidan.
+- `sections/eddiek-home.liquid` – den gamla enkelsektionen (v2) för den som hellre klistrar in i ett befintligt tema.

@@ -1,0 +1,33 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Eddie K",
+    "theme_version": "1.0.0",
+    "theme_author": "Terraforma Studios",
+    "theme_documentation_url": "https://github.com/Altisdank/eddiek-ny-sida",
+    "theme_support_url": "https://github.com/Altisdank/eddiek-ny-sida"
+  },
+  {
+    "name": "Logga och ikon",
+    "settings": [
+      {"type": "image_picker", "id": "logo", "label": "Logga (EDK-loggan)", "info": "Tom = loggan som redan ligger i butikens filer."},
+      {"type": "range", "id": "logo_height", "label": "Loggans höjd", "min": 28, "max": 72, "step": 2, "unit": "px", "default": 46},
+      {"type": "image_picker", "id": "favicon", "label": "Favicon (32×32)"}
+    ]
+  },
+  {
+    "name": "Sociala medier",
+    "settings": [
+      {"type": "url", "id": "social_instagram", "label": "Instagram"},
+      {"type": "url", "id": "social_youtube", "label": "YouTube"},
+      {"type": "url", "id": "social_tiktok", "label": "TikTok"}
+    ]
+  },
+  {
+    "name": "Varukorg",
+    "settings": [
+      {"type": "checkbox", "id": "ajax_cart", "label": "Lägg i varukorgen utan att lämna sidan", "default": true},
+      {"type": "checkbox", "id": "cart_note", "label": "Visa fält för ordermeddelande i varukorgen", "default": false}
+    ]
+  }
+]

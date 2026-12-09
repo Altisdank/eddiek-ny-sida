@@ -1,0 +1,19 @@
+<section class="ek-sec ek-acct"><div class="ek-wrap ek-acct__wrap">
+  <h1 class="ek-h2" data-io><span class="ek-line"><span>Logga in</span></span></h1>
+  {%- form 'customer_login', class: 'ek-fields' -%}
+    {{ form.errors | default_errors }}
+    <label>E-post<input type="email" name="customer[email]" autocomplete="email" required></label>
+    <label>Lösenord<input type="password" name="customer[password]" autocomplete="current-password" required></label>
+    <button class="ek-btn ek-btn--gold" type="submit">Logga in {% render 'icon-arrow' %}</button>
+    <p class="ek-acct__links"><a href="#recover" class="ek-link">Glömt lösenordet?</a> <a href="{{ routes.account_register_url }}" class="ek-link">Skapa konto</a></p>
+  {%- endform -%}
+  <div id="recover" class="ek-acct__recover">
+    <h2 class="ek-acct__h">Återställ lösenord</h2>
+    {%- form 'recover_customer_password', class: 'ek-fields' -%}
+      {{ form.errors | default_errors }}
+      {%- if form.posted_successfully? -%}<p role="status">Vi har mejlat en länk för att återställa lösenordet.</p>{%- endif -%}
+      <label>E-post<input type="email" name="email" autocomplete="email" required></label>
+      <button class="ek-btn" type="submit">Skicka länk</button>
+    {%- endform -%}
+  </div>
+</div></section>

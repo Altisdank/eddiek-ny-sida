@@ -1,0 +1,12 @@
+<article class="ek-sec ek-page">
+  <div class="ek-wrap ek-page__wrap">
+    <div class="ek-top"><a href="{{ blog.url }}">{{ blog.title }}</a><time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: '%-d %b %Y' }}</time></div>
+    <h1 class="ek-h2" data-io><span class="ek-line"><span>{{ article.title }}</span></span></h1>
+    {%- if article.image -%}<div class="ek-page__img">{{ article.image | image_url: width: 1600 | image_tag: widths: '600, 1000, 1600', sizes: '(min-width:900px) 800px, 100vw', alt: article.image.alt | default: '' }}</div>{%- endif -%}
+    <div class="rte ek-page__body">{{ article.content }}</div>
+  </div>
+</article>
+
+{% schema %}
+{"name": "Artikel", "settings": []}
+{% endschema %}

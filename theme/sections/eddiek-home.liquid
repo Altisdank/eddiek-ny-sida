@@ -1,0 +1,141 @@
+{%- comment -%} Eddie K – hero och löpremsa. Tomma bildfält visar designens egna bilder. {%- endcomment -%}
+
+
+  <section class="ek-hero" aria-labelledby="ek-hero-{{ section.id }}" data-io>
+    <div class="ek-wrap">
+      <h1 class="ek-hero__title" id="ek-hero-{{ section.id }}">
+        <span class="ek-line l1"><span>{{ section.settings.hero_line1 }}</span></span>
+        <span class="ek-line l2"><span>{{ section.settings.hero_line2 }}</span></span>
+      </h1>
+      <div class="ek-hero__grid">
+        <div class="ek-hero__copy">
+          {%- if section.settings.hero_text != blank -%}<p>{{ section.settings.hero_text }}</p>{%- endif -%}
+          <div class="ek-hero__cta">
+            {%- if section.settings.cta1_label != blank -%}<a class="ek-btn" href="{{ section.settings.cta1_link | default: collections.all.url }}">{{ section.settings.cta1_label }} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>{%- endif -%}
+            {%- if section.settings.cta2_label != blank -%}<a class="ek-btn ek-btn--line" href="{{ section.settings.cta2_link | default: '#ek-limited' }}">{{ section.settings.cta2_label }}</a>{%- endif -%}
+          </div>
+          {%- if section.settings.hero_note != blank -%}<div class="ek-hero__note">{{ section.settings.hero_note }}</div>{%- endif -%}
+        </div>
+        <div class="ek-stage">
+          <div class="ek-photo">
+            {%- if section.settings.hero_eyebrow != blank -%}<span class="ek-photo__tag"><i></i>{{ section.settings.hero_eyebrow }}</span>{%- endif -%}
+            {%- if section.settings.hero_image != blank -%}
+              {{ section.settings.hero_image | image_url: width: 1800 | image_tag: widths: '700, 1000, 1400, 1800', sizes: '(min-width:1000px) 60vw, 100vw', loading: 'eager', fetchpriority: 'high', alt: section.settings.hero_image.alt | default: 'Eddie K merch' }}
+            {%- else -%}
+              <img src="https://cdn.shopify.com/s/files/1/1074/2562/8494/files/file_0000000088ec81f4af5e004a1db80269.png?v=1788346795&width=1600" alt="Eddie K bredvid hoodie, t-shirts och keps ur kollektionen" fetchpriority="high" width="1600" height="1067">
+            {%- endif -%}
+          </div>
+          <div class="ek-logo-tile">
+          {%- if section.settings.logo_image != blank -%}
+            {{ section.settings.logo_image | image_url: width: 600 | image_tag: alt: '' }}
+          {%- else -%}
+            <img src="https://cdn.shopify.com/s/files/1/1074/2562/8494/files/EddieK_standard_logo.png?v=1788340252&height=220" alt="" width="744" height="220">
+          {%- endif -%}
+          </div>
+          {%- if section.settings.stamp_text != blank -%}
+          <div class="ek-stamp" aria-hidden="true">
+            <svg viewBox="0 0 128 128"><defs><path id="ek-c-{{ section.id }}" d="M64 64m-49 0a49 49 0 1 1 98 0a49 49 0 1 1-98 0"/></defs>
+              <text><textPath href="#ek-c-{{ section.id }}" textLength="300" lengthAdjust="spacing">{{ section.settings.stamp_text | upcase }} ✳ </textPath></text></svg>
+            <strong>✳</strong>
+          </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {%- if section.settings.marquee != blank -%}
+    {%- assign items = section.settings.marquee | split: '|' -%}
+    <div class="ek-ticker" aria-hidden="true"><div class="ek-ticker__track">
+      {%- for n in (1..2) -%}{%- for it in items -%}<span>{{ it | strip }}</span><span>✳</span>{%- endfor -%}{%- endfor -%}
+    </div></div>
+  {%- endif -%}
+
+{% schema %}
+{
+  "name": "Eddie K – hero",
+  "tag": "section",
+  "class": "ek-home",
+  "settings": [
+    {
+      "type": "text",
+      "id": "hero_line1",
+      "label": "Rubrik, rad 1 (smal)",
+      "default": "Här ta en"
+    },
+    {
+      "type": "text",
+      "id": "hero_line2",
+      "label": "Rubrik, rad 2 (sträcks ut)",
+      "default": "fläsksvål."
+    },
+    {
+      "type": "textarea",
+      "id": "hero_text",
+      "label": "Text",
+      "default": "Hoodies, t-shirts, kepsar och muggar direkt från Eddie K. Allt trycks när du beställer och skickas hem till dig."
+    },
+    {
+      "type": "text",
+      "id": "cta1_label",
+      "label": "Knapp 1, text",
+      "default": "Shoppa kollektionen"
+    },
+    {
+      "type": "url",
+      "id": "cta1_link",
+      "label": "Knapp 1, länk"
+    },
+    {
+      "type": "text",
+      "id": "cta2_label",
+      "label": "Knapp 2, text",
+      "default": "Se canvasen"
+    },
+    {
+      "type": "url",
+      "id": "cta2_link",
+      "label": "Knapp 2, länk"
+    },
+    {
+      "type": "richtext",
+      "id": "hero_note",
+      "label": "Små fakta under knapparna",
+      "default": "<p><strong>4</strong> produkter &nbsp; <strong>25</strong> canvas-exemplar &nbsp; <strong>Klarna</strong> och kort</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero-bild (den mörka Eddie K-bilden)"
+    },
+    {
+      "type": "text",
+      "id": "hero_eyebrow",
+      "label": "Etikett på bilden",
+      "default": "Official Fläsksvål Collection"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_image",
+      "label": "Logga (EDK-loggan, visas lutad på bilden)"
+    },
+    {
+      "type": "text",
+      "id": "stamp_text",
+      "label": "Snurrande stämpel",
+      "default": "Officiell merch ✳ Eddie K"
+    },
+    {
+      "type": "text",
+      "id": "marquee",
+      "label": "Löpande remsa (separera med |)",
+      "default": "Här ta en fläsksvål | Jakten på Kinesen: snart | Lyssna! | Limited canvas, 25 ex | Official Fläsksvål Collection"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Eddie K – hero"
+    }
+  ]
+}
+{% endschema %}

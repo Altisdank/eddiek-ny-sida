@@ -1,0 +1,24 @@
+{%- comment -%} Produktkort. Används på startsidan, kollektioner, sök och "Mer från kollektionen". {%- endcomment -%}
+<li class="ek-card">
+  <div class="ek-card__media">
+    {%- if product.compare_at_price > product.price -%}<span class="ek-card__badge">Rea</span>
+    {%- elsif product.available == false -%}<span class="ek-card__badge">Slutsåld</span>{%- endif -%}
+    {%- if product.featured_image -%}
+      {{ product.featured_image | image_url: width: 700 | image_tag: widths: '350, 500, 700', sizes: '(min-width:1000px) 25vw, 50vw', loading: 'lazy', alt: product.featured_image.alt | default: product.title }}
+    {%- endif -%}
+    {%- if product.images[1] -%}
+      {{ product.images[1] | image_url: width: 700 | image_tag: widths: '350, 500, 700', sizes: '(min-width:1000px) 25vw, 50vw', loading: 'lazy', alt: '' }}
+    {%- endif -%}
+  </div>
+  <div class="ek-card__body">
+    <div>
+      {%- if product.type != blank -%}<span class="ek-card__type">{{ product.type }}</span>{%- endif -%}
+      <h3 class="ek-card__title"><a href="{{ product.url }}">{{ product.title | split: ' – ' | last }}</a></h3>
+    </div>
+    <span class="ek-card__price">
+      {%- if product.compare_at_price > product.price -%}<s>{{ product.compare_at_price | money_without_trailing_zeros }}</s>{%- endif -%}
+      {%- if product.price_varies -%}från {% endif -%}
+      {{ product.price | money_without_trailing_zeros }}
+    </span>
+  </div>
+</li>

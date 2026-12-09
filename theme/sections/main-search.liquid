@@ -1,0 +1,35 @@
+{%- paginate search.results by 24 -%}
+<section class="ek-sec ek-listing">
+  <div class="ek-wrap">
+    <div class="ek-top"><span>Sök</span><span>{% if search.performed %}{{ search.results_count }} träffar{% endif %}</span></div>
+    <h1 class="ek-h2 ek-h2--xl" data-io><span class="ek-line"><span>{% if search.performed %}{{ search.terms | escape }}{% else %}Sök{% endif %}</span></span></h1>
+    <form action="{{ routes.search_url }}" method="get" role="search" class="ek-form ek-search">
+      <label for="ek-q">Vad letar du efter?</label>
+      <input id="ek-q" type="search" name="q" value="{{ search.terms | escape }}" placeholder="Hoodie, keps, canvas …" autocomplete="off">
+      <input type="hidden" name="options[prefix]" value="last">
+      <button class="ek-btn" type="submit">Sök {% render 'icon-arrow' %}</button>
+    </form>
+
+    {%- if search.performed -%}
+      {%- if search.results_count > 0 -%}
+        <ul class="ek-grid" data-io>
+          {%- for item in search.results -%}
+            {%- if item.object_type == 'product' -%}
+              {%- render 'product-card', product: item -%}
+            {%- else -%}
+              <li class="ek-card ek-card--text"><div class="ek-card__body"><div><span class="ek-card__type">{% if item.object_type == 'article' %}Artikel{% else %}Sida{% endif %}</span><h3 class="ek-card__title"><a href="{{ item.url }}">{{ item.title }}</a></h3></div></div></li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+        {%- if paginate.pages > 1 -%}{% render 'pagination', paginate: paginate %}{%- endif -%}
+      {%- else -%}
+        <div class="ek-empty"><p>Inga träffar på "{{ search.terms | escape }}". Prova ett annat ord, till exempel hoodie eller keps.</p></div>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</section>
+{%- endpaginate -%}
+
+{% schema %}
+{"name": "Sök", "settings": []}
+{% endschema %}

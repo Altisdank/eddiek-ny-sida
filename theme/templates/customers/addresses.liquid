@@ -1,0 +1,22 @@
+<section class="ek-sec ek-acct"><div class="ek-wrap ek-acct__wrap">
+  <h1 class="ek-h2" data-io><span class="ek-line"><span>Adresser</span></span></h1>
+  <p><a class="ek-link" href="{{ routes.account_url }}">Tillbaka till kontot</a></p>
+  {%- for address in customer.addresses -%}
+    <div class="ek-addr">{{ address | format_address }}{% if address == customer.default_address %}<small>Standardadress</small>{% endif %}
+      {%- form 'customer_address', address -%}<input type="hidden" name="_method" value="delete"><button class="ek-link" type="submit">Ta bort</button>{%- endform -%}
+    </div>
+  {%- endfor -%}
+  <h2 class="ek-acct__h">Lägg till adress</h2>
+  {%- form 'customer_address', customer.new_address, class: 'ek-fields' -%}
+    {{ form.errors | default_errors }}
+    <label>Förnamn<input name="address[first_name]" value="{{ form.first_name }}" autocomplete="given-name"></label>
+    <label>Efternamn<input name="address[last_name]" value="{{ form.last_name }}" autocomplete="family-name"></label>
+    <label>Adress<input name="address[address1]" value="{{ form.address1 }}" autocomplete="address-line1"></label>
+    <label>Postnummer<input name="address[zip]" value="{{ form.zip }}" autocomplete="postal-code"></label>
+    <label>Ort<input name="address[city]" value="{{ form.city }}" autocomplete="address-level2"></label>
+    <label>Land<select name="address[country]" data-default="{{ form.country }}">{{ all_country_option_tags }}</select></label>
+    <label>Telefon<input name="address[phone]" value="{{ form.phone }}" autocomplete="tel"></label>
+    <label class="ek-check"><input type="checkbox" name="address[default]" value="1"> Använd som standardadress</label>
+    <button class="ek-btn ek-btn--gold" type="submit">Spara adress</button>
+  {%- endform -%}
+</div></section>

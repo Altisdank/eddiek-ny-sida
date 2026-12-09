@@ -1,0 +1,21 @@
+<section class="ek-sec ek-listing">
+  <div class="ek-wrap">
+    <div class="ek-top"><span>Alla kollektioner</span><span>{{ collections.size }} st</span></div>
+    <div class="ek-head" data-io><h1 class="ek-h2 ek-h2--xl"><span class="ek-line"><span>Kollektioner</span></span></h1></div>
+    <ul class="ek-cols">
+      {%- for c in collections -%}
+        <li>
+          <a href="{{ c.url }}">
+            <span class="ek-cols__img">{%- if c.featured_image -%}{{ c.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}</span>
+            <span class="ek-cols__name">{{ c.title }}</span>
+            <span class="ek-cols__n">{{ c.products_count }}</span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{"name": "Kollektionslista", "settings": []}
+{% endschema %}

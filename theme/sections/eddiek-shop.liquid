@@ -1,0 +1,305 @@
+{%- comment -%} Produkter, limited, förtroendepunkter, nyhetsbrev och jätteordet. {%- endcomment -%}
+{%- assign coll = section.settings.collection -%}
+{%- assign source = coll.products | default: collections.all.products -%}
+  <section class="ek-sec" id="ek-collection" aria-labelledby="ek-col-{{ section.id }}">
+    <div class="ek-wrap">
+      <div class="ek-top"><span>{{ section.settings.col_eyebrow }}</span><span>{{ section.settings.col_side }}</span></div>
+      <div class="ek-head" data-io>
+        <h2 class="ek-h2" id="ek-col-{{ section.id }}"><span class="ek-line"><span>{{ section.settings.col_line1 }}</span></span><span class="ek-line"><span class="w">{{ section.settings.col_line2 }}</span></span></h2>
+        <a class="ek-link" href="{{ coll.url | default: collections.all.url }}">{{ section.settings.col_link_label }}</a>
+      </div>
+      <ul class="ek-grid" data-io>
+        {%- for product in source limit: section.settings.product_count -%}
+          {%- render 'product-card', product: product -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+  </section>
+  {%- assign lim = section.settings.limited_product -%}
+  {%- if lim == blank -%}
+    {%- for p in collections.all.products -%}
+      {%- assign t = p.title | downcase -%}
+      {%- if t contains 'canvas' -%}{%- assign lim = p -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+  {%- if lim != blank and section.settings.show_limited -%}
+  <section class="ek-sec ek-lim" id="ek-limited" aria-labelledby="ek-lim-{{ section.id }}">
+    <div class="ek-wrap">
+      <div class="ek-top"><span>{{ section.settings.lim_eyebrow }}</span><span>{{ section.settings.lim_side }}</span></div>
+      <div class="ek-lim__grid">
+        <div class="ek-lim__art"><div class="ek-lim__frame">
+          {%- if lim.featured_image -%}{{ lim.featured_image | image_url: width: 1000 | image_tag: widths: '500, 800, 1000', sizes: '(min-width:760px) 50vw, 100vw', loading: 'lazy', alt: lim.featured_image.alt | default: lim.title }}{%- endif -%}
+        </div></div>
+        <div data-io>
+          <h2 class="ek-h2" id="ek-lim-{{ section.id }}"><span class="ek-line"><span>{{ section.settings.lim_line1 }}</span></span><span class="ek-line"><span class="w">{{ section.settings.lim_line2 }}</span></span></h2>
+          <div class="ek-lim__count"><span class="ek-roll" data-roll="{{ section.settings.lim_count }}">{{ section.settings.lim_count }}</span><p>{{ section.settings.lim_count_text }}</p></div>
+          <p class="ek-lim__text">{{ section.settings.lim_text }}</p>
+          <div class="ek-lim__buy"><span class="ek-lim__price">{{ lim.price | money_without_trailing_zeros }}</span><a class="ek-btn ek-btn--gold" href="{{ lim.url }}">{{ section.settings.lim_cta }} {% render 'icon-arrow' %}</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  {%- endif -%}
+
+  {%- if section.blocks.size > 0 -%}
+  <section class="ek-sec" aria-label="Köpinformation"><div class="ek-wrap"><ul class="ek-trust">
+    {%- for block in section.blocks -%}
+      <li {{ block.shopify_attributes }}>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          {%- case block.settings.icon -%}
+            {%- when 'box' -%}<path d="M3 7l9-4 9 4-9 4-9-4zM3 7v10l9 4 9-4V7"/>
+            {%- when 'card' -%}<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/>
+            {%- else -%}<path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/>
+          {%- endcase -%}
+        </svg>
+        <div><strong>{{ block.settings.title }}</strong><span>{{ block.settings.text }}</span></div>
+      </li>
+    {%- endfor -%}
+  </ul></div></section>
+  {%- endif -%}
+
+  {%- if section.settings.show_news -%}
+  <section class="ek-sec ek-news" id="ek-news" aria-labelledby="ek-news-{{ section.id }}"><div class="ek-wrap ek-news__inner">
+    <div data-io>
+      <h2 class="ek-h2" id="ek-news-{{ section.id }}"><span class="ek-line"><span>{{ section.settings.news_line1 }}</span></span><span class="ek-line"><span class="w">{{ section.settings.news_line2 }}</span></span></h2>
+      <p class="lead">{{ section.settings.news_text }}</p>
+    </div>
+    {%- form 'customer', class: 'ek-form' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <label for="ek-mail-{{ section.id }}">Din e-postadress</label>
+      <input id="ek-mail-{{ section.id }}" type="email" name="contact[email]" required autocomplete="email" placeholder="namn@exempel.se" value="{{ form.email }}">
+      <button class="ek-btn" type="submit">Prenumerera <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
+      {%- if form.posted_successfully? -%}<p class="ek-form__msg" role="status">Klart, du står på listan.</p>{%- endif -%}
+      {%- if form.errors -%}<p class="ek-form__msg" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
+    {%- endform -%}
+  </div></section>
+  {%- endif -%}
+
+  {%- if section.settings.big_word != blank -%}<div class="ek-big" aria-hidden="true"><div>{{ section.settings.big_word }}</div></div>{%- endif -%}
+
+{% schema %}
+{
+  "name": "Eddie K – shop",
+  "tag": "section",
+  "class": "ek-home",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Produkter"
+    },
+    {
+      "type": "text",
+      "id": "col_eyebrow",
+      "label": "Linjetext vänster",
+      "default": "Kollektionen"
+    },
+    {
+      "type": "text",
+      "id": "col_side",
+      "label": "Linjetext höger",
+      "default": "Tryckt på beställning"
+    },
+    {
+      "type": "text",
+      "id": "col_line1",
+      "label": "Rubrik, rad 1",
+      "default": "Välj din"
+    },
+    {
+      "type": "text",
+      "id": "col_line2",
+      "label": "Rubrik, rad 2",
+      "default": "favorit"
+    },
+    {
+      "type": "text",
+      "id": "col_link_label",
+      "label": "Länktext",
+      "default": "Se alla produkter"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Kollektion (tom = alla produkter)"
+    },
+    {
+      "type": "range",
+      "id": "product_count",
+      "label": "Antal produkter",
+      "min": 4,
+      "max": 12,
+      "step": 4,
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "Limited Edition"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_limited",
+      "label": "Visa sektionen",
+      "default": true
+    },
+    {
+      "type": "product",
+      "id": "limited_product",
+      "label": "Produkt"
+    },
+    {
+      "type": "text",
+      "id": "lim_eyebrow",
+      "label": "Linjetext vänster",
+      "default": "Limited Edition"
+    },
+    {
+      "type": "text",
+      "id": "lim_side",
+      "label": "Linjetext höger",
+      "default": "Kommer inte tillbaka"
+    },
+    {
+      "type": "text",
+      "id": "lim_line1",
+      "label": "Rubrik, rad 1",
+      "default": "En canvas."
+    },
+    {
+      "type": "text",
+      "id": "lim_line2",
+      "label": "Rubrik, rad 2",
+      "default": "Numrerad."
+    },
+    {
+      "type": "number",
+      "id": "lim_count",
+      "label": "Antal exemplar (rullande siffra)",
+      "default": 25
+    },
+    {
+      "type": "text",
+      "id": "lim_count_text",
+      "label": "Text bredvid siffran",
+      "default": "exemplar totalt, numrerade för hand"
+    },
+    {
+      "type": "textarea",
+      "id": "lim_text",
+      "label": "Text",
+      "default": "16×16 tum för väggen. När de 25 är sålda trycker vi inga fler."
+    },
+    {
+      "type": "text",
+      "id": "lim_cta",
+      "label": "Knapptext",
+      "default": "Köp canvasen"
+    },
+    {
+      "type": "header",
+      "content": "Nyhetsbrev"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_news",
+      "label": "Visa nyhetsbrev",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "news_line1",
+      "label": "Rubrik, rad 1",
+      "default": "Missa inga"
+    },
+    {
+      "type": "text",
+      "id": "news_line2",
+      "label": "Rubrik, rad 2",
+      "default": "drops."
+    },
+    {
+      "type": "textarea",
+      "id": "news_text",
+      "label": "Text",
+      "default": "Få ett mejl när nya produkter och limiterade upplagor släpps. Inget annat."
+    },
+    {
+      "type": "text",
+      "id": "big_word",
+      "label": "Jätteord längst ner",
+      "default": "Fläsksvål"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "trust",
+      "name": "Förtroende-punkt",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Ikon",
+          "default": "box",
+          "options": [
+            {
+              "value": "box",
+              "label": "Paket"
+            },
+            {
+              "value": "card",
+              "label": "Kort"
+            },
+            {
+              "value": "return",
+              "label": "Retur"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Rubrik",
+          "default": "Tryckt på beställning"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Varje plagg tillverkas efter din order."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Eddie K – shop",
+      "blocks": [
+        {
+          "type": "trust",
+          "settings": {
+            "icon": "box",
+            "title": "Tryckt på beställning",
+            "text": "Varje plagg tillverkas efter din order."
+          }
+        },
+        {
+          "type": "trust",
+          "settings": {
+            "icon": "card",
+            "title": "Säker betalning",
+            "text": "Kort, Klarna och mer via Shopify Checkout."
+          }
+        },
+        {
+          "type": "trust",
+          "settings": {
+            "icon": "return",
+            "title": "Enkla villkor",
+            "text": "Läs retur- och leveransvillkor innan köp."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

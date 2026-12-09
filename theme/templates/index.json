@@ -1,0 +1,52 @@
+{
+  "sections": {
+    "hero": {
+      "type": "eddiek-home",
+      "settings": {}
+    },
+    "drop": {
+      "type": "eddiek-drop",
+      "settings": {}
+    },
+    "shop": {
+      "type": "eddiek-shop",
+      "settings": {},
+      "blocks": {
+        "t1": {
+          "type": "trust",
+          "settings": {
+            "icon": "box",
+            "title": "Tryckt på beställning",
+            "text": "Varje plagg tillverkas efter din order."
+          }
+        },
+        "t2": {
+          "type": "trust",
+          "settings": {
+            "icon": "card",
+            "title": "Säker betalning",
+            "text": "Kort, Klarna och mer via Shopify Checkout."
+          }
+        },
+        "t3": {
+          "type": "trust",
+          "settings": {
+            "icon": "return",
+            "title": "Enkla villkor",
+            "text": "Läs retur- och leveransvillkor innan köp."
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "drop",
+    "shop"
+  ]
+}

@@ -1,0 +1,65 @@
+<section class="ek-sec ek-cart">
+  <div class="ek-wrap">
+    <div class="ek-top"><span>Varukorg</span><span>{{ cart.item_count }} {% if cart.item_count == 1 %}vara{% else %}varor{% endif %}</span></div>
+
+    {%- if cart.item_count > 0 -%}
+    <form action="{{ routes.cart_url }}" method="post" class="ek-cart__form" novalidate>
+      <div class="ek-cart__grid">
+        <div>
+          <h1 class="ek-h2" data-io><span class="ek-line"><span>Din</span></span><span class="ek-line"><span class="w">varukorg</span></span></h1>
+          <ul class="ek-lines">
+            {%- for item in cart.items -%}
+            <li class="ek-lineitem">
+              <a class="ek-lineitem__img" href="{{ item.url }}">
+                {%- if item.image -%}{{ item.image | image_url: width: 300 | image_tag: loading: 'lazy', alt: item.product.title }}{%- endif -%}
+              </a>
+              <div class="ek-lineitem__info">
+                <a class="ek-lineitem__title" href="{{ item.url }}">{{ item.product.title }}</a>
+                {%- unless item.product.has_only_default_variant -%}<span class="ek-lineitem__var">{{ item.variant.title }}</span>{%- endunless -%}
+                {%- for p in item.properties -%}{%- unless p.last == blank or p.first contains '_' -%}<span class="ek-lineitem__var">{{ p.first }}: {{ p.last }}</span>{%- endunless -%}{%- endfor -%}
+                {%- for d in item.line_level_discount_allocations -%}<span class="ek-lineitem__var">{{ d.discount_application.title }} (−{{ d.amount | money_without_trailing_zeros }})</span>{%- endfor -%}
+                <span class="ek-lineitem__unit">{{ item.final_price | money_without_trailing_zeros }} st</span>
+              </div>
+              <div class="ek-qty ek-qty--sm">
+                <button type="button" data-qty="-1" aria-label="Minska antal av {{ item.product.title | escape }}">−</button>
+                <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" inputmode="numeric" aria-label="Antal av {{ item.product.title | escape }}">
+                <button type="button" data-qty="1" aria-label="Öka antal av {{ item.product.title | escape }}">+</button>
+              </div>
+              <span class="ek-lineitem__total">{{ item.final_line_price | money_without_trailing_zeros }}</span>
+              <a class="ek-lineitem__rm" href="{{ item.url_to_remove }}" aria-label="Ta bort {{ item.product.title | escape }}">Ta bort</a>
+            </li>
+            {%- endfor -%}
+          </ul>
+          <noscript><button class="ek-btn ek-btn--line" type="submit" name="update">Uppdatera varukorgen</button></noscript>
+        </div>
+
+        <aside class="ek-sum">
+          {%- if settings.cart_note -%}
+          <label class="ek-sum__note">Meddelande till oss
+            <textarea name="note" rows="3">{{ cart.note }}</textarea>
+          </label>
+          {%- endif -%}
+          {%- for d in cart.cart_level_discount_applications -%}
+          <p class="ek-sum__row"><span>{{ d.title }}</span><span>−{{ d.total_allocated_amount | money_without_trailing_zeros }}</span></p>
+          {%- endfor -%}
+          <p class="ek-sum__row ek-sum__total"><span>Delsumma</span><span>{{ cart.total_price | money_without_trailing_zeros }}</span></p>
+          <p class="ek-sum__small">{% if cart.taxes_included %}Inklusive moms. {% endif %}Frakt och eventuella rabattkoder läggs till i kassan.</p>
+          <button class="ek-btn ek-btn--gold ek-sum__go" type="submit" name="checkout">Gå till kassan {% render 'icon-arrow' %}</button>
+          {%- if additional_checkout_buttons -%}<div class="ek-sum__extra">{{ content_for_additional_checkout_buttons }}</div>{%- endif -%}
+          <a class="ek-link" href="{{ routes.all_products_collection_url }}">Fortsätt handla</a>
+        </aside>
+      </div>
+    </form>
+    {%- else -%}
+    <div class="ek-empty ek-empty--big" data-io>
+      <h1 class="ek-h2"><span class="ek-line"><span>Tom</span></span><span class="ek-line"><span class="w">varukorg.</span></span></h1>
+      <p>Lyssna! Det finns hoodies, kepsar och muggar som väntar.</p>
+      <a class="ek-btn ek-btn--gold" href="{{ routes.all_products_collection_url }}">Shoppa kollektionen {% render 'icon-arrow' %}</a>
+    </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{"name": "Varukorg", "settings": []}
+{% endschema %}
