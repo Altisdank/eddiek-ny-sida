@@ -253,3 +253,17 @@ body.ek-body{margin:0;background:#E8E7E2}
 .ek-cart.ek-sec,.ek-listing.ek-sec,.ek-acct.ek-sec,.ek-page.ek-sec{padding-top:clamp(28px,4vw,56px)}
 .ek .ek-buy__add{white-space:nowrap;gap:1rem}
 @media (max-width:420px){.ek-qty button,.ek-qty input{width:36px}.ek .ek-buy__add{padding:0 1rem;font-size:.9rem}}
+
+/* Mörkt läge: sidhuvud, sidfot och övriga sidor */
+@media (prefers-color-scheme:dark){
+  body.ek-body{background:#151311}
+  .ek-hd{background:rgba(21,19,17,.86)}
+  .ek-ann{background:#0B0A09;color:#ECE8E0}
+  .ek-ft{background:var(--night);border-top:1.5px solid #2B2723}
+  .ek-ft a,.ek-ft__name{color:#ECE8E0}
+  .ek-fields input:not([type=checkbox]),.ek-fields select{background:#1F1C19}
+  .ek .errors{background:#3A1C15;color:#F7D8CF}
+  .ek-pill.is-out span{background:repeating-linear-gradient(-45deg,transparent 0 6px,rgba(255,255,255,.08) 6px 7px)}
+  .ek-pw,.ek-gift__code,.ek-toast a,.ek-cols a:hover{--ink:#1A1714;--paper:#E8E7E2;color:var(--ink)}
+  .ek-sum{box-shadow:18px 20px 0 rgba(0,0,0,.45)}
+}

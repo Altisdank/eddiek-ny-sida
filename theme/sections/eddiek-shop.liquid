@@ -22,19 +22,25 @@
       {%- if t contains 'canvas' -%}{%- assign lim = p -%}{%- break -%}{%- endif -%}
     {%- endfor -%}
   {%- endif -%}
-  {%- if lim != blank and section.settings.show_limited -%}
+  {%- if section.settings.show_limited -%}
   <section class="ek-sec ek-lim" id="ek-limited" aria-labelledby="ek-lim-{{ section.id }}">
     <div class="ek-wrap">
       <div class="ek-top"><span>{{ section.settings.lim_eyebrow }}</span><span>{{ section.settings.lim_side }}</span></div>
       <div class="ek-lim__grid">
         <div class="ek-lim__art"><div class="ek-lim__frame">
-          {%- if lim.featured_image -%}{{ lim.featured_image | image_url: width: 1000 | image_tag: widths: '500, 800, 1000', sizes: '(min-width:760px) 50vw, 100vw', loading: 'lazy', alt: lim.featured_image.alt | default: lim.title }}{%- endif -%}
+          {%- if section.settings.lim_image != blank -%}{{ section.settings.lim_image | image_url: width: 1000 | image_tag: widths: '500, 800, 1000', sizes: '(min-width:760px) 50vw, 100vw', loading: 'lazy', alt: 'Eddie K Limited Edition canvas' }}
+          {%- elsif lim.featured_image -%}{{ lim.featured_image | image_url: width: 1000 | image_tag: widths: '500, 800, 1000', sizes: '(min-width:760px) 50vw, 100vw', loading: 'lazy', alt: lim.featured_image.alt | default: lim.title }}
+          {%- else -%}<img src="{{ 'canvas-limited.jpg' | asset_url }}" alt="Eddie K Limited Edition canvas" loading="lazy" width="900" height="900">{%- endif -%}
         </div></div>
         <div data-io>
           <h2 class="ek-h2" id="ek-lim-{{ section.id }}"><span class="ek-line"><span>{{ section.settings.lim_line1 }}</span></span><span class="ek-line"><span class="w">{{ section.settings.lim_line2 }}</span></span></h2>
           <div class="ek-lim__count"><span class="ek-roll" data-roll="{{ section.settings.lim_count }}">{{ section.settings.lim_count }}</span><p>{{ section.settings.lim_count_text }}</p></div>
           <p class="ek-lim__text">{{ section.settings.lim_text }}</p>
+          {%- if lim != blank -%}
           <div class="ek-lim__buy"><span class="ek-lim__price">{{ lim.price | money_without_trailing_zeros }}</span><a class="ek-btn ek-btn--gold" href="{{ lim.url }}">{{ section.settings.lim_cta }} {% render 'icon-arrow' %}</a></div>
+          {%- else -%}
+          <div class="ek-lim__buy"><span class="ek-lim__price">{{ section.settings.lim_soon }}</span><a class="ek-btn ek-btn--gold" href="#ek-news">{{ section.settings.lim_soon_cta }} {% render 'icon-arrow' %}</a></div>
+          {%- endif -%}
         </div>
       </div>
     </div>
@@ -145,6 +151,23 @@
       "type": "product",
       "id": "limited_product",
       "label": "Produkt"
+    },
+    {
+      "type": "image_picker",
+      "id": "lim_image",
+      "label": "Canvasbild (tom = produktens bild, annars den inbyggda)"
+    },
+    {
+      "type": "text",
+      "id": "lim_soon",
+      "label": "Text när ingen produkt är vald",
+      "default": "Släpps snart"
+    },
+    {
+      "type": "text",
+      "id": "lim_soon_cta",
+      "label": "Knapp när ingen produkt är vald",
+      "default": "Bevaka canvasen"
     },
     {
       "type": "text",

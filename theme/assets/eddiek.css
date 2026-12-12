@@ -218,3 +218,15 @@
   .ek-hero__title .l2>span{font-variation-settings:"wdth" 108}
   .ek-cursor{display:none}
 }
+
+/* Mörkt läge: följer telefonens/datorns inställning */
+@media (prefers-color-scheme:dark){
+  .ek{--paper:#151311;--paper-2:#1F1C19;--ink:#ECE8E0;--mute:#A39C92;--line:#ECE8E0;--soft:#36312C;--night:#0B0A09;color-scheme:dark}
+  .ek-grain{mix-blend-mode:screen;opacity:.05}
+  /* Allt på gul botten behåller mörk text */
+  .ek-ticker,.ek-news,.ek-big,.ek-stamp,.ek-cursor,.ek .ek-btn--gold,.ek-clip__sound{--ink:#1A1714;--paper:#E8E7E2;--line:#1A1714;--mute:#4A453F;color:var(--ink)}
+  .ek-lim,.ek-drop{border-block:1.5px solid #2B2723}
+  .ek-photo{box-shadow:22px 24px 0 rgba(0,0,0,.5)}
+  .ek-logo-tile{box-shadow:10px 12px 0 rgba(0,0,0,.45)}
+  .ek-lim__frame,.ek-peek,.ek-clip{box-shadow:20px 24px 0 rgba(0,0,0,.55)}
+}
