@@ -34,7 +34,12 @@
         </div></div>
         <div data-io>
           <h2 class="ek-h2" id="ek-lim-{{ section.id }}"><span class="ek-line"><span>{{ section.settings.lim_line1 }}</span></span><span class="ek-line"><span class="w">{{ section.settings.lim_line2 }}</span></span></h2>
-          <div class="ek-lim__count"><span class="ek-roll" data-roll="{{ section.settings.lim_count }}">{{ section.settings.lim_count }}</span><p>{{ section.settings.lim_count_text }}</p></div>
+          {%- comment -%} Antal visas bara om Shopify räknar lager på canvasen (Spåra antal + sluta sälja vid 0). Annars ingen siffra. {%- endcomment -%}
+          {%- assign lim_left = -1 -%}
+          {%- if lim != blank -%}{%- for v in lim.variants -%}{%- if v.inventory_management == 'shopify' and v.inventory_policy == 'deny' -%}{%- if lim_left < 0 -%}{%- assign lim_left = 0 -%}{%- endif -%}{%- if v.inventory_quantity > 0 -%}{%- assign lim_left = lim_left | plus: v.inventory_quantity -%}{%- endif -%}{%- endif -%}{%- endfor -%}{%- endif -%}
+          {%- if lim_left > 0 -%}
+          <div class="ek-lim__count"><span class="ek-roll" data-roll="{{ lim_left }}">{{ lim_left }}</span><p>{{ section.settings.lim_count_text }}</p></div>
+          {%- endif -%}
           <p class="ek-lim__text">{{ section.settings.lim_text }}</p>
           {%- if lim != blank -%}
           <div class="ek-lim__buy"><span class="ek-lim__price">{{ lim.price | money_without_trailing_zeros }}</span><a class="ek-btn ek-btn--gold" href="{{ lim.url }}">{{ section.settings.lim_cta }} {% render 'icon-arrow' %}</a></div>
@@ -139,7 +144,7 @@
     },
     {
       "type": "header",
-      "content": "Limited Edition"
+      "content": "Canvas"
     },
     {
       "type": "checkbox",
@@ -173,13 +178,13 @@
       "type": "text",
       "id": "lim_eyebrow",
       "label": "Linjetext vänster",
-      "default": "Limited Edition"
+      "default": "Canvas"
     },
     {
       "type": "text",
       "id": "lim_side",
       "label": "Linjetext höger",
-      "default": "Kommer inte tillbaka"
+      "default": "Tryckt på beställning"
     },
     {
       "type": "text",
@@ -191,25 +196,19 @@
       "type": "text",
       "id": "lim_line2",
       "label": "Rubrik, rad 2",
-      "default": "Numrerad."
-    },
-    {
-      "type": "number",
-      "id": "lim_count",
-      "label": "Antal exemplar (rullande siffra)",
-      "default": 25
+      "default": "Till väggen."
     },
     {
       "type": "text",
       "id": "lim_count_text",
-      "label": "Text bredvid siffran",
-      "default": "exemplar totalt, numrerade för hand"
+      "label": "Text bredvid siffran (siffran visas bara om Shopify spårar lager på canvasen)",
+      "default": "kvar just nu"
     },
     {
       "type": "textarea",
       "id": "lim_text",
       "label": "Text",
-      "default": "16×16 tum för väggen. När de 25 är sålda trycker vi inga fler."
+      "default": "16×16 tum. Trycks när du beställer och skickas hem till dig."
     },
     {
       "type": "text",

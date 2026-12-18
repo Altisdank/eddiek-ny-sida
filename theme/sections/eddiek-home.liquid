@@ -14,7 +14,7 @@
             {%- if section.settings.cta1_label != blank -%}<a class="ek-btn" href="{{ section.settings.cta1_link | default: collections.all.url }}">{{ section.settings.cta1_label }} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>{%- endif -%}
             {%- if section.settings.cta2_label != blank -%}<a class="ek-btn ek-btn--line" href="{{ section.settings.cta2_link | default: '#ek-limited' }}">{{ section.settings.cta2_label }}</a>{%- endif -%}
           </div>
-          {%- if section.settings.hero_note != blank -%}<div class="ek-hero__note">{{ section.settings.hero_note }}</div>{%- endif -%}
+          {%- if section.settings.hero_note != blank -%}{%- capture ek_antal -%}{{ collections.all.products_count }}{%- endcapture -%}<div class="ek-hero__note">{{ section.settings.hero_note | replace: '[antal]', ek_antal }}</div>{%- endif -%}
         </div>
         <div class="ek-stage">
           <div class="ek-photo">
@@ -100,8 +100,8 @@
     {
       "type": "richtext",
       "id": "hero_note",
-      "label": "Små fakta under knapparna",
-      "default": "<p><strong>4</strong> produkter &nbsp; <strong>25</strong> canvas-exemplar &nbsp; <strong>Klarna</strong> och kort</p>"
+      "label": "Små fakta under knapparna ([antal] = butikens antal produkter)",
+      "default": "<p><strong>[antal]</strong> produkter &nbsp; <strong>Klarna</strong> och kort</p>"
     },
     {
       "type": "image_picker",
@@ -129,7 +129,7 @@
       "type": "text",
       "id": "marquee",
       "label": "Löpande remsa (separera med |)",
-      "default": "Här ta en fläsksvål | Jakten på Kinesen: snart | Lyssna! | Limited canvas, 25 ex | Official Fläsksvål Collection"
+      "default": "Här ta en fläsksvål | Jakten på Kinesen: snart | Lyssna! | Canvas till väggen | Official Fläsksvål Collection"
     }
   ],
   "presets": [
