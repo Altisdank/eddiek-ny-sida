@@ -31,7 +31,9 @@
           {%- if section.settings.lim_image != blank -%}{{ section.settings.lim_image | image_url: width: 1000 | image_tag: widths: '500, 800, 1000', sizes: '(min-width:760px) 50vw, 100vw', loading: 'lazy', alt: 'Eddie K Limited Edition canvas' }}
           {%- elsif lim.featured_image -%}{{ lim.featured_image | image_url: width: 1000 | image_tag: widths: '500, 800, 1000', sizes: '(min-width:760px) 50vw, 100vw', loading: 'lazy', alt: lim.featured_image.alt | default: lim.title }}
           {%- else -%}<img src="{{ 'canvas-limited.jpg' | asset_url }}" alt="Eddie K Limited Edition canvas" loading="lazy" width="900" height="900">{%- endif -%}
-        </div></div>
+        </div>
+        {%- if section.settings.lim_credit != blank -%}<p class="ek-lim__label">{{ section.settings.lim_credit }}</p>{%- endif -%}
+        </div>
         <div data-io>
           <h2 class="ek-h2" id="ek-lim-{{ section.id }}"><span class="ek-line"><span>{{ section.settings.lim_line1 }}</span></span><span class="ek-line"><span class="w">{{ section.settings.lim_line2 }}</span></span></h2>
           {%- comment -%} Antal visas bara om Shopify räknar lager på canvasen (Spåra antal + sluta sälja vid 0). Annars ingen siffra. {%- endcomment -%}
@@ -209,6 +211,12 @@
       "id": "lim_text",
       "label": "Text",
       "default": "16×16 tum. Trycks när du beställer och skickas hem till dig."
+    },
+    {
+      "type": "text",
+      "id": "lim_credit",
+      "label": "Etikett under canvasen (tom = ingen)",
+      "default": "Designed by AltisDank"
     },
     {
       "type": "text",
