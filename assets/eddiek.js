@@ -35,7 +35,7 @@
   root.querySelectorAll('.ek-clip').forEach(function (c) {
     var v = c.querySelector('video'), b = c.querySelector('.ek-clip__sound');
     if (!v || !b) return;
-    var label = b.querySelector('span'), BASE = 0.3, userMuted = false, live = false;
+    var label = b.querySelector('span'), BASE = 0.3, userMuted = false, live = false, heard = 0, MAX = 2;
     var evs = ['pointerdown', 'keydown', 'touchstart'];
     v.loop = true; v.setAttribute('playsinline', ''); v.volume = BASE;
     function setBtn() { var on = !v.muted && !v.paused; b.setAttribute('aria-pressed', on ? 'true' : 'false'); label.textContent = on ? 'Stäng av ljud' : 'Slå på ljud'; }
@@ -62,10 +62,16 @@
       });
     }
     window.addEventListener('scroll', fade, { passive: true });
+    /* Ljudet spelas max 2 gånger, sen stängs det av automatiskt (klippet rullar vidare tyst) */
+    var last = 0;
+    v.addEventListener('timeupdate', function () {
+      if (v.currentTime < last - 0.5 && !v.muted && ++heard >= MAX) { userMuted = true; v.muted = true; setBtn(); }
+      last = v.currentTime;
+    });
     b.addEventListener('click', function (e) {
       e.stopPropagation();
       if (!v.muted && !v.paused) { userMuted = true; v.muted = true; }
-      else { userMuted = false; live = true; v.muted = false; fade(); if (v.muted) { v.muted = false; v.volume = BASE; } var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      else { userMuted = false; live = true; heard = 0; v.muted = false; fade(); if (v.muted) { v.muted = false; v.volume = BASE; } var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
       setBtn();
     });
     setBtn();
